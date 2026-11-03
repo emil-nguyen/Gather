@@ -110,4 +110,24 @@ function previousPrompt(){if(promptIndex>0){promptIndex--;showPrompt();}}
 function shufflePrompts(){deck=[...deck].sort(()=>Math.random()-.5);promptIndex=0;showPrompt();startCardTimer();}
 function awardCurrentPoint(){awardPoint();}
 renderCategories();
-</script></body></html>
+</script>function confirmPlayers() {
+  readGameSettings();
+
+  players = [...document.querySelectorAll('#nameFields input')]
+    .map((input, i) => input.value.trim() || `Spiller ${i + 1}`);
+
+  if (players.length < 2) {
+    alert('Du skal bruge mindst 2 spillere.');
+    return;
+  }
+
+  scores = {};
+  players.forEach(player => scores[player] = 0);
+
+  if (currentGame.title === 'Imposter' || currentGame.title === 'Mafia') {
+    prepareSecretCards();
+    showSecretTurn();
+  } else {
+    beginPrompts();
+  }
+}</body></html>
