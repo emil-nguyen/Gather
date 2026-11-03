@@ -1,133 +1,633 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="da">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4b3027"><title>Gather — Good friends. Great games.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4B3027">
+<title>Gather – Party Games</title>
 <style>
-:root{--cream:#f3e9d8;--espresso:#4b3027;--paper:#fbf6ed;--muted:#846f62;--line:#dfd0bc;--accent:#b87d5a}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--espresso);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}.app{max-width:760px;margin:0 auto;min-height:100svh;padding:env(safe-area-inset-top) 18px calc(28px + env(safe-area-inset-bottom))}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 4px 18px}.logo{font-weight:850;font-size:36px;letter-spacing:-2px}.tagline{font-size:12px;color:var(--muted);margin-top:2px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12px;color:var(--espresso);background:transparent}.hero{padding:18px 4px 20px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:800;color:var(--accent)}h1{font-size:clamp(30px,8vw,44px);line-height:1.03;letter-spacing:-1.5px;margin:10px 0}h2{font-size:25px;letter-spacing:-.6px;margin:0 0 8px}p{line-height:1.5}.sub{color:var(--muted);margin:0}.section-title{font-size:18px;font-weight:800;margin:18px 4px 12px}.categories{display:grid;grid-template-columns:1fr 1fr;gap:11px}.category{border:0;text-align:left;min-height:120px;border-radius:20px;padding:17px;color:var(--paper);background:var(--espresso);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 5px 0 rgba(75,48,39,.08);transition:transform .12s}.category:active,.game:active,.primary:active{transform:scale(.985)}.category .emoji{font-size:24px}.category strong{font-size:15px;line-height:1.2}.category small{opacity:.75;margin-top:5px}.game-list{display:grid;gap:10px}.game{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:17px;text-align:left;padding:16px;display:flex;gap:12px;align-items:center;color:var(--espresso)}.game .gemoji{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--cream);font-size:21px;flex-shrink:0}.game .meta{font-size:12px;color:var(--muted);margin-top:5px}.game .arrow{margin-left:auto;font-size:20px}.screen{display:none}.screen.active{display:block}.back{border:0;background:transparent;color:var(--espresso);padding:10px 0;font-weight:700;margin:4px 0 12px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;margin:18px 0}.stats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.stat{background:var(--cream);padding:8px 10px;border-radius:999px;font-size:12px;font-weight:700}.steps{padding-left:22px;line-height:1.55}.steps li{padding:4px 0 7px}.primary{background:var(--espresso);color:var(--paper);border:0;border-radius:16px;padding:16px 18px;font-weight:800;width:100%;box-shadow:0 4px 0 rgba(75,48,39,.13)}.secondary{background:transparent;border:1px solid var(--line);border-radius:15px;padding:13px 16px;color:var(--espresso);font-weight:700;width:100%;margin-top:10px}.prompt{display:flex;min-height:245px;align-items:center;justify-content:center;text-align:center;padding:26px;background:var(--paper);border:1px solid var(--line);border-radius:24px;font-size:clamp(25px,6vw,34px);line-height:1.18;font-weight:850;letter-spacing:-.7px;margin:15px 0}.counter{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:700}.progress{height:5px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}.progress span{height:100%;display:block;background:var(--accent);width:0;transition:width .2s}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:block;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#fffdf8;color:var(--espresso);font:inherit;margin:7px 0 12px}.name-fields{display:grid;gap:5px}.secret-card{min-height:230px;border:2px dashed var(--accent);border-radius:24px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;margin:18px 0}.secret-card .role{font-size:clamp(30px,8vw,42px);font-weight:900;margin:12px 0}.notice{background:#ead7c2;border-radius:14px;padding:13px;font-size:13px;line-height:1.4}.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0 8px}.tiny{font-size:12px;color:var(--muted)}.hide{display:none!important}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.setting{margin:8px 0}.setting label{display:block;font-size:13px;font-weight:750;margin-bottom:5px}.setting .field{margin:0}.setting.full{grid-column:1/-1}.scorebar{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--line);padding:10px 13px;border-radius:14px;margin:10px 0}.timer{font-weight:850;font-variant-numeric:tabular-nums;color:var(--accent)}.custom-help{font-size:12px;color:var(--muted);margin:4px 0 10px}@media(min-width:560px){.categories{grid-template-columns:repeat(3,1fr)}.category{min-height:140px}.app{padding-left:28px;padding-right:28px}}
-</style></head>
-<body><main class="app">
-<header class="top"><div><div class="logo">gather.</div><div class="tagline">Good friends. Great games.</div></div><button class="pill" id="homePill" onclick="goHome()">⌂ Hjem</button></header>
-<section id="homeScreen" class="screen active"><div class="hero"><div class="eyebrow">Saml flokken</div><h1>En lille smule kaos.<br>En masse grin.</h1><p class="sub">Vælg en stemning, find et spil, og lad aftenen begynde.</p></div><div class="section-title">Vælg kategori</div><div id="categories" class="categories"></div><div class="footer">Lavet til gode venner og gode historier ✳</div></section>
-<section id="categoryScreen" class="screen"><button class="back" onclick="goHome()">← Alle kategorier</button><div class="eyebrow">Vælg et spil</div><h1 id="categoryHeading"></h1><p class="sub" id="categorySub"></p><div id="gameList" class="game-list" style="margin-top:18px"></div></section>
-<section id="rulesScreen" class="screen"><button class="back" onclick="showCategory(currentCategory)">← Tilbage til spil</button><div class="eyebrow" id="rulesCategory"></div><h1 id="rulesTitle"></h1><p class="sub" id="rulesDescription"></p><div class="panel"><div class="stats"><span class="stat" id="playersStat"></span><span class="stat" id="durationStat"></span></div><h2>Sådan spiller I</h2><ol class="steps" id="rulesSteps"></ol><div class="notice">✨ Husk: Alle skal have det sjovt. Man må altid springe over eller sige pas.</div></div><button class="primary" onclick="startGame()">Forstået — lad os spille →</button></section>
-<section id="setupScreen" class="screen"><button class="back" onclick="showRules(currentGame)">← Tilbage til regler</button><div class="eyebrow">Gør jer klar</div><h1>Hvem spiller med?</h1><p class="sub">Vælg antal spillere, og skriv navnene. I kan altid ændre dem senere.</p><div class="panel"><label for="playerCount"><strong>Antal spillere</strong></label><select id="playerCount" class="field" onchange="renderNameFields()"><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select><div class="section-title" style="margin-left:0">Spillernes navne</div><div id="nameFields" class="name-fields"></div></div><div class="panel"><h2>Tilpas spillet</h2><p class="sub">Vælg den type spil, I har lyst til. Indstillingerne bruges, når spillet starter.</p><div id="gameSettings" class="settings-grid"></div></div><button class="primary" onclick="confirmPlayers()">Start med disse indstillinger →</button></section>
-<section id="secretScreen" class="screen"><div class="eyebrow">Hemmeligt kort</div><h1 id="secretHeading">Giv telefonen videre</h1><p class="sub" id="secretInstruction">Kun den næste spiller må kigge.</p><div class="secret-card"><div id="secretFace">🙈</div><div class="role" id="secretRole">Klar?</div><div id="secretHint" class="tiny">Tryk på knappen for at se dit kort.</div></div><button id="revealButton" class="primary" onclick="revealSecret()">Vend kort 👀</button><button id="hideButton" class="primary hide" onclick="hideSecret()">Skjul kort – giv telefonen videre</button><div class="footer">Hold skærmen skjult for de andre spillere.</div></section>
-<section id="playScreen" class="screen"><button class="back" onclick="showRules(currentGame)">← Se regler</button><div class="eyebrow" id="playCategory"></div><h1 id="playTitle"></h1><div class="counter"><span id="turnLabel"></span><span id="roundLabel">Kort 1</span><span id="remainingLabel"></span></div><div class="scorebar"><span id="timerLabel">⏱ Ingen tidsgrænse</span><span id="scoreLabel">Point slået fra</span></div><div class="progress"><span id="progressBar"></span></div><div class="prompt" id="promptText" aria-live="polite"></div><div class="actions"><button class="secondary" onclick="previousPrompt()">← Forrige</button><button class="primary" onclick="nextPrompt()">Næste kort →</button></div><button class="secondary" onclick="shufflePrompts()">⤨ Bland kortene</button><button id="pointButton" class="secondary" onclick="awardCurrentPoint()">+ Giv point til spilleren</button><div class="footer">Ingen point nødvendige. Bare spil videre.</div></section>
-</main>
-<script>
-const categories=[
- {name:'Kaos og bluff',emoji:'🎭',sub:'Bluff, løgne og mistænkelige venner.'},
- {name:'Grin og udfordringer',emoji:'😂',sub:'Skøre opgaver og store grin.'},
- {name:'Venskab og dilemmaer',emoji:'🫶',sub:'Find ud af, hvad vennerne egentlig tænker.'},
- {name:'Ord og gæt',emoji:'💬',sub:'Mime, forklare og gætte under pres.'},
- {name:'Flirt og spicy',emoji:'🔥',sub:'Flirtende spørgsmål — kun hvis du har lyst.'},
- {name:'Strategi og mysterier',emoji:'🕵️',sub:'Mistanker, mysterier og skarpe gæt.'}
-];
-const games=[
-{cat:'Kaos og bluff',title:'Imposter',emoji:'🕵️',desc:'Find personen, der ikke kender ordet.',players:'3+ spillere',duration:'10 min.',rules:['Vælg én person som imposter.','Alle andre får det samme hemmelige ord.','På skift giver alle et hint uden at afsløre ordet.','Diskutér og stem på den, I tror er imposteren.'],prompts:['Hemmelighedsord: Pizza','Hemmelighedsord: Strand','Hemmelighedsord: Biograf','Hemmelighedsord: Ferie','Hemmelighedsord: Kæledyr','Hemmelighedsord: Festival']},
-{cat:'Kaos og bluff',title:'To sandheder og en løgn',emoji:'🤥',desc:'Kan gruppen gennemskue dit bluff?',players:'3+ spillere',duration:'10 min.',rules:['En spiller fortæller tre ting om sig selv.','To ting skal være sande, og én skal være løgn.','Resten af gruppen gætter på løgnen.','Afslør svaret, og lad næste spiller tage sin tur.'],prompts:['Fortæl om en pinlig oplevelse.','Fortæl om noget mærkeligt, du har gjort.','Fortæl om et talent, du måske ikke har.','Fortæl om en vild oplevelse.']},
-{cat:'Kaos og bluff',title:'Hvem lyver?',emoji:'🤨',desc:'Én historie er opdigtet.',players:'3+ spillere',duration:'10 min.',rules:['En spiller fortæller en kort historie.','Spilleren vælger selv, om historien er sand eller falsk.','Alle andre stiller ét spørgsmål.','Gruppen stemmer om, hvorvidt historien er sand.'],prompts:['Fortæl om din værste date.','Fortæl om en mærkelig drøm.','Fortæl om din vildeste fest.','Fortæl om noget, du aldrig har fortalt gruppen.']},
-{cat:'Grin og udfordringer',title:'Gør det eller grin',emoji:'🤸',desc:'En sjov udfordring til hver spiller.',players:'2+ spillere',duration:'10 min.',rules:['Læs udfordringen højt.','Spilleren vælger, om udfordringen skal gennemføres.','Hold det venligt — ingen skal presses.','Giv turen videre til næste spiller.'],prompts:['Dans uden musik i 15 sekunder.','Tal som en robot i din næste tur.','Lav din bedste kendis-imitation.','Syng en sang, som om du var i operaen.','Fortæl en joke uden at grine.','Gå som en pingvin hen over rummet.']},
-{cat:'Grin og udfordringer',title:'10/10, men…',emoji:'💯',desc:'Bedøm de skøre scenarier.',players:'2+ spillere',duration:'10 min.',rules:['Læs et scenarie højt.','Alle giver scenariet en karakter fra 1 til 10.','Forklar jeres bedømmelse.','Sammenlign de sjoveste svar.'],prompts:['En 10/10, men personen klapper efter landing i flyet.','En 10/10, men sender kun talebeskeder.','En 10/10, men er altid 45 minutter forsinket.','En 10/10, men hader din yndlingsmad.','En 10/10, men taler kun i citater.']},
-{cat:'Grin og udfordringer',title:'Sig det med stil',emoji:'🎤',desc:'Sig en almindelig sætning på en skør måde.',players:'2+ spillere',duration:'5 min.',rules:['Læs en sætning.','Sig den med den angivne stemning.','Gruppen gætter stemningen.','Skift spiller.'],prompts:['Sig “jeg er sulten” som en skurk.','Sig “godmorgen” som en operasanger.','Sig “hvor er min telefon?” som en detektiv.','Sig “det var ikke mig” som en robot.','Sig “jeg elsker broccoli” som en sports-kommentator.']},
-{cat:'Venskab og dilemmaer',title:'Kiss, Marry, Kill',emoji:'💋',desc:'Vælg mellem tre fiktive personer.',players:'2+ spillere',duration:'10 min.',rules:['Læs de tre valgmuligheder.','Vælg én til hvert af de tre valg.','Forklar dit valg, hvis du har lyst.','Hold valgene sjove og respektfulde.'],prompts:['Spider-Man, Batman eller Superman?','En eventyrer, en kok eller en rockstjerne?','En vampyr, en varulv eller et spøgelse?','En komiker, en musiker eller en skuespiller?']},
-{cat:'Venskab og dilemmaer',title:'Hvem er mest tilbøjelig?',emoji:'👉',desc:'Peg på den person, der passer bedst.',players:'3+ spillere',duration:'10 min.',rules:['Læs spørgsmålet højt.','Alle peger samtidig på en person.','Personen med flest stemmer må forklare sig.','Fortsæt med næste spørgsmål.'],prompts:['Hvem ville overleve kortest på en øde ø?','Hvem ville blive berømt først?','Hvem ville glemme sin egen fødselsdag?','Hvem ville komme til at afsløre en hemmelighed?','Hvem ville spontant rejse til et andet land?','Hvem ville grine på det værst tænkelige tidspunkt?']},
-{cat:'Venskab og dilemmaer',title:'Ville du hellere?',emoji:'⚖️',desc:'To valg, ingen nem udvej.',players:'2+ spillere',duration:'10 min.',rules:['Læs de to muligheder.','Alle vælger én mulighed.','Forklar, hvorfor I valgte den.','Prøv at overbevise gruppen om jeres valg.'],prompts:['Kunne læse tanker eller se fremtiden?','Aldrig bruge sociale medier eller aldrig se film igen?','Være berømt eller være millionær i hemmelighed?','Altid komme for tidligt eller altid lidt for sent?','Kunne teleportere eller flyve?','Kun spise sødt eller kun spise salt resten af livet?']},
-{cat:'Ord og gæt',title:'Charades',emoji:'🎬',desc:'Mime ordet uden at sige noget.',players:'3+ spillere',duration:'10 min.',rules:['En spiller vælger et ord.','Mime ordet uden at tale.','De andre gætter, inden tiden løber ud.','Giv turen videre.'],prompts:['En pingvin','At børste tænder','En fodboldspiller','At være forelsket','En kat, der er sur','At prøve at åbne en fastlåst dør','En person, der har set et spøgelse']},
-{cat:'Ord og gæt',title:'Tabu',emoji:'🗣️',desc:'Forklar ordet uden at bruge selve ordet.',players:'3+ spillere',duration:'10 min.',rules:['Vælg et ord fra kortet.','Forklar ordet uden at sige selve ordet eller dele af det.','Gruppen gætter.','Skift spiller efter hvert ord.'],prompts:['Forklar: Pizza','Forklar: Tandlæge','Forklar: Ferie','Forklar: Kærlighed','Forklar: Mobiltelefon','Forklar: Fødselsdag']},
-{cat:'Ord og gæt',title:'Hurtig association',emoji:'⚡',desc:'Svar hurtigt, og hold kæden i gang.',players:'3+ spillere',duration:'5 min.',rules:['En spiller siger startordet.','Næste spiller siger det første ord, de tænker på.','Fortsæt hurtigt rundt i gruppen.','Tøven eller gentagelser giver en sjov ekstra udfordring.'],prompts:['Startord: Sommer','Startord: Fest','Startord: Kærlighed','Startord: Kaos','Startord: Skole','Startord: Hemmelighed']},
-{cat:'Flirt og spicy',title:'Flirt eller fakta',emoji:'💌',desc:'Svar ærligt eller giv et flirtende svar.',players:'2+ spillere',duration:'10 min.',rules:['Læs spørgsmålet højt.','Spilleren svarer ærligt eller flirtende.','Man må altid springe over.','Hold stemningen sjov og respektfuld.'],prompts:['Hvad lægger du først mærke til hos en person?','Hvad er din største green flag?','Hvad er den bedste kompliment, du har fået?','Hvad er din idé om en perfekt date?','Hvad får dig til at blive genert?']},
-{cat:'Flirt og spicy',title:'Crush-kortet',emoji:'💘',desc:'Sjove spørgsmål om forelskelse.',players:'2+ spillere',duration:'10 min.',rules:['Læs et kort højt.','Svar, eller vælg at springe over.','Gruppen må stille ét opfølgende spørgsmål.','Gå videre til næste spiller.'],prompts:['Hvad er dit største turn-on i en personlighed?','Hvad er dit mest akavede flirt-forsøg?','Hvad er en perfekt spontan date?','Hvad er et undervurderet romantisk øjeblik?','Hvad er dit tydeligste tegn på interesse?']},
- {cat:'Flirt og spicy',title:'Red flag eller green flag',emoji:'🚦',desc:'Vurdér dating-situationer.',players:'2+ spillere',duration:'10 min.',rules:['Læs situationen.','Alle vælger red flag eller green flag.','Forklar jeres mening.','I må gerne være uenige.'],prompts:['De husker små detaljer, du har fortalt.','De svarer først efter tre dage.','De er venlige mod servicepersonale.','De vil planlægge alle jeres dates.','De kan sige undskyld, når de tager fejl.']},
-{cat:'Strategi og mysterier',title:'Mafia',emoji:'🌙',desc:'Find mafiaen blandt jer.',players:'5+ spillere',duration:'15 min.',rules:['Udpeg en person som spilstyrer.','Fordel roller hemmeligt mellem mafia og borgere.','Mafiaen vælger en person om natten.','Gruppen diskuterer og stemmer om en mistænkt om dagen.'],prompts:['Diskussionsrunde: Hvem virker mest mistænkelig?','Diskussionsrunde: Hvem har det bedste alibi?','Diskussionsrunde: Hvem ændrede mening først?','Diskussionsrunde: Hvem prøver at styre diskussionen?']},
-{cat:'Strategi og mysterier',title:'Fake or Fact',emoji:'🧠',desc:'Kan du skelne fakta fra fiktion?',players:'2+ spillere',duration:'10 min.',rules:['Læs udsagnet højt.','Alle gætter på sandt eller falsk.','Slå svaret op eller lad gruppen diskutere.','Point kan gives for rigtige gæt.'],prompts:['Sandt eller falsk: Blæksprutter har tre hjerter.','Sandt eller falsk: Mennesker bruger kun 10 % af hjernen.','Sandt eller falsk: Honning kan holde sig meget længe under gode forhold.','Sandt eller falsk: Flagermus er blinde.','Sandt eller falsk: Et døgn på Venus er længere end et år på Venus.']},
-{cat:'Strategi og mysterier',title:'Det perfekte alibi',emoji:'🔎',desc:'Find hullet i historien.',players:'3+ spillere',duration:'10 min.',rules:['En spiller fortæller, hvor de var.','De andre stiller spørgsmål til historien.','Spilleren skal holde sin forklaring sammenhængende.','Gruppen gætter på, om historien hænger sammen.'],prompts:['Du var væk hele lørdag. Hvor var du?','Hvorfor svarede du ikke på telefonen?','Hvem kan bekræfte din historie?','Hvad var det første, du gjorde, da du kom hjem?']}
-];
-let secretWord='',currentCategory='',currentGame=null,deck=[],promptIndex=0,players=[],secretAssignments=[],secretIndex=0,secretRevealed=false,gameSettings={},timerHandle=null,timeLeft=0,scores={};
-function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
-function renderCategories(){const root=document.getElementById('categories');root.innerHTML='';categories.forEach(c=>{const count=games.filter(g=>g.cat===c.name).length;const b=document.createElement('button');b.className='category';b.innerHTML=`<span class="emoji">${c.emoji}</span><span><strong>${c.name}</strong><br><small>${count} spil · Vælg →</small></span>`;b.onclick=()=>showCategory(c.name);root.appendChild(b);});}
-function goHome(){currentCategory='';currentGame=null;showScreen('homeScreen');}
-function showCategory(name){currentCategory=name;const c=categories.find(x=>x.name===name);document.getElementById('categoryHeading').textContent=name;document.getElementById('categorySub').textContent=c?c.sub:'';const root=document.getElementById('gameList');root.innerHTML='';games.filter(g=>g.cat===name).forEach(g=>{const b=document.createElement('button');b.className='game';b.innerHTML=`<span class="gemoji">${g.emoji}</span><span><strong>${g.title}</strong><div class="meta">${g.desc}<br>${g.players} · ${g.duration}</div></span><span class="arrow">›</span>`;b.onclick=()=>showRules(g);root.appendChild(b);});showScreen('categoryScreen');}
-function showRules(g){currentGame=g;document.getElementById('rulesCategory').textContent=g.cat;document.getElementById('rulesTitle').textContent=g.title;document.getElementById('rulesDescription').textContent=g.desc;document.getElementById('playersStat').textContent='👥 '+g.players;document.getElementById('durationStat').textContent='◷ '+g.duration;const ol=document.getElementById('rulesSteps');ol.innerHTML='';g.rules.forEach(r=>{const li=document.createElement('li');li.textContent=r;ol.appendChild(li);});showScreen('rulesScreen');}
-function startGame(){renderNameFields();renderGameSettings();showScreen('setupScreen');}
-function renderNameFields(){const count=Number(document.getElementById('playerCount').value);const root=document.getElementById('nameFields');const old=[...root.querySelectorAll('input')].map(x=>x.value);root.innerHTML='';for(let i=0;i<count;i++){const input=document.createElement('input');input.className='field';input.type='text';input.maxLength=22;input.placeholder=`Spiller ${i+1}`;input.value=old[i]||'';input.setAttribute('aria-label',`Navn på spiller ${i+1}`);root.appendChild(input);}}
-function settingField(id,label,options,full=false){return `<div class="setting ${full?'full':''}"><label for="opt_${id}">${label}</label><select class="field" id="opt_${id}">${options.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`;}
-function renderGameSettings(){const root=document.getElementById('gameSettings');let html='';
- html+=settingField('difficulty','Sværhedsgrad',[['let','Let'],['normal','Normal'],['svær','Svær']]);
- html+=settingField('rounds','Antal kort / runder',[['5','5'],['10','10'],['15','15'],['20','20'],['alle','Alle kort']]);
- html+=settingField('timer','Tid pr. kort',[['0','Ingen tidsgrænse'],['15','15 sekunder'],['30','30 sekunder'],['60','1 minut']]);
- html+=settingField('points','Point',[['off','Slået fra'],['on','Slået til']]);
- const themes={
- 'Imposter':[['random','Blandet'],['mad','Mad og drikke'],['dyr','Dyr'],['film','Film og serier'],['kendte','Kendte personer'],['sport','Sport'],['steder','Steder'],['ting','Hverdagsgenstande']],
- 'To sandheder og en løgn':[['random','Blandet'],['personlig','Personligt'],['pinlig','Pinligt'],['sjov','Sjovt'],['rejse','Rejser og oplevelser']],
- 'Hvem lyver?':[['random','Blandet'],['sjov','Sjove historier'],['pinlig','Pinlige historier'],['mysterie','Mystiske historier']],
- 'Gør det eller grin':[['random','Blandet'],['fjollet','Fjollet'],['bevægelse','Bevægelse'],['optræden','Optræden'],['social','Sociale udfordringer']],
- '10/10, men…':[['random','Blandet'],['dating','Dating'],['venner','Venskab'],['absurd','Absurd']],
- 'Sig det med stil':[['random','Blandet'],['stemmer','Stemmer og imitationer'],['følelser','Følelser'],['roller','Roller']],
- 'Kiss, Marry, Kill':[['random','Blandet'],['fiktiv','Fiktive figurer'],['kendte','Kendte personer'],['tema','Tematiske valg']],
- 'Hvem er mest tilbøjelig?':[['random','Blandet'],['sjov','Sjove'],['pinlig','Pinlige'],['venner','Venskab'],['fest','Fest']],
- 'Ville du hellere?':[['random','Blandet'],['absurd','Absurd'],['dyb','Dybe dilemmaer'],['sjov','Sjove valg'],['spicy','Spicy']],
- 'Charades':[['random','Blandet'],['film','Film og serier'],['dyr','Dyr'],['handlinger','Handlinger'],['job','Job og roller']],
- 'Tabu':[['random','Blandet'],['mad','Mad og drikke'],['steder','Steder'],['ting','Ting'],['film','Film og serier']],
- 'Hurtig association':[['random','Blandet'],['mad','Mad'],['følelser','Følelser'],['rejse','Rejser'],['fest','Fest']],
- 'Flirt eller fakta':[['random','Blandet'],['flirt','Flirt'],['romantik','Romantik'],['dyb','Dybe spørgsmål'],['spicy','Spicy']],
- 'Crush-kortet':[['random','Blandet'],['dates','Dates'],['forelskelse','Forelskelse'],['hemmeligheder','Hemmeligheder'],['spicy','Spicy']],
- 'Red flag eller green flag':[['random','Blandet'],['dating','Dating'],['venner','Venskab'],['forhold','Forhold'],['ekstrem','Ekstreme scenarier']],
- 'Mafia':[['random','Klassisk mafia'],['ekstra','Med ekstra roller']],
- 'Fake or Fact':[['random','Blandet'],['dyr','Dyr og natur'],['videnskab','Videnskab'],['historie','Historie'],['pop','Popkultur']],
- 'Det perfekte alibi':[['random','Blandet'],['fest','Fest'],['rejse','Rejser'],['mysterie','Mystiske sager'],['hverdagen','Hverdagen']]
- };
- html+=settingField('theme','Spørgsmåls-kategori',themes[currentGame.title]||[['random','Blandet']],true);
- if(currentGame.title==='Imposter'){
-  html+=settingField('imposters','Antal impostere',[['1','1 imposter'],['2','2 impostere'],['3','3 impostere']]);
-  html+=settingField('hint','Hint til imposteren',[['none','Ingen hints'],['easy','Let – tydeligt hint'],['normal','Normalt – lidt hjælp'],['hard','Svært – diskret hint']]);
- } else if(currentGame.title==='Mafia'){
-  html+=settingField('mafiaCount','Antal mafiaer',[['auto','Automatisk'],['1','1 mafia'],['2','2 mafiaer'],['3','3 mafiaer']]);
-  html+=settingField('extraRoles','Ekstra roller',[['off','Kun mafia og borgere'],['on','Tilføj detektiv og læge']]);
- } else {
-  html+=settingField('mode','Spilform',[['individual','Alle mod alle'],['teams','Hold'],['group','Hele gruppen']],true);
- }
- html+=`<div class="setting full"><label for="customCards">Egne kort (valgfrit)</label><textarea id="customCards" class="field" rows="3" placeholder="Skriv jeres egne spørgsmål eller udfordringer – ét kort pr. linje"></textarea><div class="custom-help">Dine egne kort blandes ind i spillet.</div></div>`;
- root.innerHTML=html;
+:root {
+  --brown:#4B3027;
+  --cream:#F3E9D8;
+  --paper:#FBF6ED;
+  --muted:#8B7568;
+  --line:#E5D8C7;
 }
-function readGameSettings(){const val=id=>document.getElementById('opt_'+id)?.value;gameSettings={difficulty:val('difficulty')||'normal',rounds:val('rounds')||'alle',timer:Number(val('timer')||0),points:val('points')==='on',theme:val('theme')||'random',imposters:Number(val('imposters')||1),hint:val('hint')||'none',mafiaCount:val('mafiaCount')||'auto',extraRoles:val('extraRoles')==='on',mode:val('mode')||'individual',customCards:document.getElementById('customCards')?.value.split('\n').map(x=>x.trim()).filter(Boolean)||[]};}
- function themedCards(){const t=gameSettings.theme;const banks={mad:['Fortæl om den mærkeligste mad, du har smagt.','Mime en ret, som gruppen skal gætte.','Hvilken mad ville du aldrig undvære?'],dyr:['Mime et dyr uden lyd.','Hvilket dyr beskriver din personlighed bedst?','Hvilket dyr ville være den værste roomie?'],film:['Mime en filmgenre.','Hvilken film ville du gerne opleve indefra?','Beskriv en film uden at nævne titlen.'],kendte:['Hvilken kendt person ville være sjov at bytte liv med?','Imitér en kendt person.','Hvem ville du invitere til middag?'],sport:['Lav en sports-kommentatorstemme.','Hvilken sport ville du være dårligst til?','Mime en sportsgren.'],steder:['Beskriv dit drømmested uden at sige navnet.','Hvilket sted ville du gerne vågne op?','Mime et sted, de andre skal gætte.'],ting:['Mime en hverdagsgenstand.','Hvilken ting ville være sværest at undvære?','Beskriv en ting uden at nævne dens navn.'],dating:['Hvad er den sjoveste første-date-idé?','Hvilken lille ting er et stort green flag?','Hvad er et klassisk dating-red-flag?'],venner:['Hvad gør en person til en god ven?','Hvem i gruppen ville klare en spontan roadtrip bedst?','Hvad er det sjoveste minde med venner?'],absurd:['Du skal holde tale for en flok aliens. Hvad siger du?','Opfind en helt unødvendig lov.','Hvad ville være det værste kæledyr i en lejlighed?'],spicy:['Hvad er din mest kontroversielle flirt-mening?','Hvad er et overraskende turn-on?','Hvad er den modigste besked, du kunne sende?'],dyb:['Hvad ville du ønske, du havde gjort tidligere?','Hvad gør dig oprigtigt glad?','Hvad er noget, du gerne vil blive bedre til?'],flirt:['Hvad er den bedste måde at starte en flirt på?','Hvad får dig til at smile med det samme?','Hvad er din perfekte flirtende kompliment?'],romantik:['Hvad er en lille romantisk gestus?','Beskriv din perfekte date.','Hvilken sang passer til en forelskelse?'],fest:['Hvad er din sjoveste festhistorie?','Hvem ville være DJ til en fest?','Hvilken sang får dig altid på dansegulvet?'],pinlig:['Fortæl om en gang, du dummede dig.','Hvad er det mest akavede, du har sagt?','Hvilken lille ting gør dig pinligt genert?'],sjov:['Hvad er din mest unødvendige evne?','Lav din bedste dårlige joke.','Hvad ville være dit mærkelige scenenavn?'],rejse:['Hvilket land vil du besøge?','Fortæl om en rejse, der gik galt.','Hvad pakker du altid for meget af?'],personlig:['Hvilken vane ville dine venner genkende?','Hvad er noget, folk ofte misforstår ved dig?','Hvad er du overraskende god til?'],fjollet:['Gå som en meget fornem pingvin.','Tal som en pirat i næste runde.','Lav en sejrsdans i slowmotion.'],bevægelse:['Stå på ét ben, mens du svarer.','Lav fem squats.','Mime en person, der løber efter bussen.'],optræden:['Syng den næste sætning som opera.','Hold en 10 sekunders motivationstale.','Imitér en nyhedsoplæser.'],stemmer:['Sig dit navn som en skurk.','Tal som en robot i 20 sekunder.','Fortæl en historie med hviskestemme.'],følelser:['Fortæl “jeg har glemt min taske” som om du er overlykkelig.','Sig godmorgen, som om du er rasende.','Spil overrasket uden at sige noget.'],handlinger:['Mime at børste tænder.','Mime at bage en kage.','Mime at være fanget i en elevator.'],videnskab:['Sandt eller falsk: Lyn kan slå ned samme sted flere gange.','Forklar tyngdekraft med dine egne ord.','Nævn noget, du gerne vil vide om rummet.'],historie:['Hvilken historisk periode ville du besøge?','Hvilken opfindelse ændrede verden mest?','Hvilken historisk person ville du møde?'],pop:['Hvilken kendt person ville være sjov i en quiz?','Nævn en serie, alle burde se.','Hvilken sang kender alle teksten til?'],mysterie:['Hvad er dit bedste alibi for at være væk en hel aften?','Hvilken detalje ville afsløre en løgn?','Opfind et mysterie, gruppen skal løse.'],hverdagen:['Hvilken hverdagsting ville være svær at undvære?','Hvad er din mærkeligste hverdagsvane?','Hvilken opgave udsætter du altid?'],forhold:['Hvad er vigtigst i et forhold?','Hvad er et lille tegn på omtanke?','Hvilken vane er et red flag?'],ekstrem:['Hvad er det mest absurde ultimatum?','Hvilken mærkelig regel ville du indføre?','Hvad ville du gøre, hvis du var usynlig en dag?'],fiktiv:['Vælg mellem tre fiktive helte.','Hvilken skurk ville være den bedste roomie?','Hvilken tegnefilmsfigur ville du rejse med?'],dates:['Hvad er din drømmedate?','Hvad er en dårlig første-date-idé?','Hvem skal betale på første date?'],forelskelse:['Hvordan kan man se, at nogen er forelsket?','Hvad er det sødeste ved et crush?','Hvad er det første tegn på sommerfugle i maven?'],hemmeligheder:['Hvilken lille hemmelighed kan du afsløre?','Hvad er noget, du aldrig har prøvet?','Hvad er en hemmelig drøm?'],job:['Mime et job.','Hvilket job ville du være elendig til?','Hvilket job ville du prøve én dag?']};return banks[t]||[];}
-function buildDeck(){let cards=[...currentGame.prompts];if(gameSettings.theme!=='random'&&currentGame.title!=='Imposter'&&currentGame.title!=='Mafia')cards.push(...themedCards());if(gameSettings.customCards?.length)cards.push(...gameSettings.customCards);if(gameSettings.difficulty==='let')cards=cards.slice(0,Math.max(1,Math.ceil(cards.length*.7)));if(gameSettings.rounds!=='alle')cards=cards.slice(0,Number(gameSettings.rounds));return cards.length?cards:['Lav jeres eget spørgsmål til denne runde.'];}
-function beginPrompts(){deck=buildDeck();promptIndex=0;showPrompt();showScreen('playScreen');startCardTimer();}
-function startCardTimer(){if(timerHandle)clearInterval(timerHandle);const label=document.getElementById('timerLabel');if(!gameSettings.timer){label.textContent='⏱ Ingen tidsgrænse';return;}timeLeft=gameSettings.difficulty==='svær'?Math.max(5,Math.floor(gameSettings.timer*.6)):gameSettings.timer;label.textContent=`⏱ ${timeLeft} sek.`;timerHandle=setInterval(()=>{timeLeft--;label.textContent=`⏱ ${timeLeft} sek.`;if(timeLeft<=0){clearInterval(timerHandle);label.textContent='⏰ Tiden er gået!';}},1000);}
-function updateScore(){if(!gameSettings.points){document.getElementById('scoreLabel').textContent='Point slået fra';return;}const name=players[promptIndex%players.length];document.getElementById('scoreLabel').textContent=`🏆 ${name}: ${scores[name]||0} point`;}
-function awardPoint(){const name=players[promptIndex%players.length];scores[name]=(scores[name]||0)+1;updateScore();alert(`${name} får 1 point!`);}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--cream);color:var(--brown);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:620px;margin:auto;min-height:100vh;padding:22px 18px 45px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}
+.logo span{color:#A8795C}
+.small{font-size:12px;color:var(--muted)}
+.screen{display:none}
+.screen.active{display:block}
+h1{font-size:34px;line-height:1.08;letter-spacing:-1.4px;margin:10px 0}
+h2{font-size:23px;margin:10px 0}
+p{line-height:1.5}
+.intro{color:var(--muted);margin:8px 0 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.category,.game,.panel,.card{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:19px;padding:17px;
+}
+.category{min-height:125px;text-align:left;color:var(--brown)}
+.category .emoji{font-size:27px;display:block;margin-bottom:13px}
+.category strong{display:block;font-size:16px}
+.category small{color:var(--muted)}
+.game{width:100%;text-align:left;margin:8px 0;color:var(--brown)}
+.game strong{display:block;font-size:16px;margin-bottom:5px}
+.game small{color:var(--muted)}
+.back{border:0;background:transparent;color:var(--muted);padding:8px 0;margin-bottom:12px}
+.panel{margin:14px 0}
+label{display:block;font-weight:700;font-size:14px;margin:15px 0 7px}
+input,select,textarea{
+  width:100%;padding:13px;border:1px solid var(--line);
+  border-radius:11px;background:white;color:var(--brown);
+}
+button.primary,.primary{
+  display:block;width:100%;padding:15px;border:0;border-radius:13px;
+  background:var(--brown);color:white;font-weight:800;margin-top:17px;
+}
+button.secondary{
+  width:100%;padding:13px;border:1px solid var(--line);
+  border-radius:12px;background:var(--paper);color:var(--brown);
+  font-weight:700;margin-top:9px;
+}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.player-input{margin:7px 0}
+.card{
+  min-height:190px;display:flex;align-items:center;justify-content:center;
+  text-align:center;font-size:25px;font-weight:800;line-height:1.3;
+  padding:25px;margin:18px 0;
+}
+.secret{background:var(--brown);color:var(--paper);border-color:var(--brown)}
+.center{text-align:center}
+.big{font-size:45px;font-weight:900}
+.muted{color:var(--muted)}
+.pill{display:inline-block;padding:6px 10px;border-radius:30px;background:#EADBC9;font-size:12px;font-weight:700}
+.scoreline{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.timer{font-size:30px;font-weight:900;text-align:center;margin:10px}
+.hidden{display:none!important}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.app{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo">gather<span>.</span></div>
+  <div class="small">PARTY GAMES</div>
+</header>
 
-function prepareSecretCards(){secretIndex=0;secretRevealed=false;const n=players.length;let roles=[];if(currentGame.title==='Imposter'){const wordSets={mad:['Pizza','Burger','Sushi','Is','Pasta'],dyr:['Løve','Pingvin','Delfin','Giraf','Ko'],film:['Titanic','Harry Potter','Barbie','Shrek','Batman'],kendte:['Taylor Swift','Ronaldo','H.C. Andersen','Beyoncé'],sport:['Fodbold','Tennis','Svømning','Golf'],steder:['Strand','Lufthavn','Skole','Biograf','Hospital'],ting:['Tandbørste','Sofa','Paraply','Kuffert','Spejl']};const pool=wordSets[gameSettings.theme]||['Pizza','Strand','Biograf','Ferie','Kæledyr','Festival','Skole','Musik'];const word=pool[Math.floor(Math.random()*pool.length)];const count=Math.min(Math.max(1,gameSettings.imposters||1),Math.max(1,n-1));const shuffled=[...Array(n).keys()].sort(()=>Math.random()-.5);const imposters=new Set(shuffled.slice(0,count));roles=players.map((_,i)=>imposters.has(i)?'IMPOSTER':word);secretWord=word;}else{let mafiaCount=gameSettings.mafiaCount==='auto'?Math.max(1,Math.floor(n/4)):Number(gameSettings.mafiaCount);mafiaCount=Math.min(mafiaCount,Math.max(1,n-1));const shuffled=[...Array(n).keys()].sort(()=>Math.random()-.5);const mafia=new Set(shuffled.slice(0,mafiaCount));const remaining=shuffled.filter(i=>!mafia.has(i));const detective=gameSettings.extraRoles&&remaining.length?remaining.pop():-1;const doctor=gameSettings.extraRoles&&remaining.length?remaining.pop():-1;roles=players.map((_,i)=>mafia.has(i)?'MAFIA':i===detective?'DETEKTIV':i===doctor?'LÆGE':'BORGER');}secretAssignments=roles;}
-function showSecretTurn(){secretRevealed=false;document.getElementById('secretHeading').textContent=`${players[secretIndex]} – din tur`;document.getElementById('secretInstruction').textContent='Sørg for, at ingen andre kan se skærmen.';document.getElementById('secretFace').textContent='🙈';document.getElementById('secretRole').textContent='Kortet er lukket';document.getElementById('secretHint').textContent='Tryk kun, når du er alene med telefonen.';document.getElementById('revealButton').classList.remove('hide');document.getElementById('hideButton').classList.add('hide');showScreen('secretScreen');}
-function revealSecret(){secretRevealed=true;const role=secretAssignments[secretIndex];document.getElementById('secretFace').textContent=role==='IMPOSTER'||role==='MAFIA'?'🕵️':'🤫';document.getElementById('secretRole').textContent=role==='IMPOSTER'?'IMPOSTER':role==='MAFIA'?'MAFIA':role;document.getElementById('secretHint').textContent=role==='IMPOSTER'?imposterHint():role==='MAFIA'?'Du er på mafiaens hold. Hold din rolle hemmelig.':role==='DETEKTIV'?'Du er detektiv. Prøv at finde mafiaen.':role==='LÆGE'?'Du er lægen. Beskyt en spiller hver nat.':`Husk dit hemmelige ord: ${role}`;document.getElementById('revealButton').classList.add('hide');document.getElementById('hideButton').classList.remove('hide');}
-function imposterHint(){if(gameSettings.hint==='none')return 'Du kender ikke det hemmelige ord. Bluff dig igennem!';const w=secretWord.toLowerCase();if(gameSettings.hint==='easy')return `Hint: Ordet starter med “${secretWord[0]}” og har ${secretWord.length} bogstaver.`;if(gameSettings.hint==='normal')return `Hint: Ordet har ${secretWord.length} bogstaver.`;return `Diskret hint: Ordet indeholder bogstavet “${w[Math.floor(w.length/2)]}”.`; }
-function hideSecret(){if(!secretRevealed)return;secretIndex++;if(secretIndex<players.length){showSecretTurn();}else{alert('Alle har set deres hemmelige kort. Læg telefonen væk, og begynd spillet!');beginPrompts();}}
-function showPrompt(){document.getElementById('pointButton').classList.toggle('hide',!gameSettings.points);document.getElementById('turnLabel').textContent=gameSettings.mode==='group'?'Hele gruppen':gameSettings.mode==='teams'?`Hold ${promptIndex%2===0?'A':'B'}`:(players.length?`Tur: ${players[promptIndex%players.length]}`:'');document.getElementById('playCategory').textContent=currentGame.cat;document.getElementById('playTitle').textContent=currentGame.title;document.getElementById('promptText').textContent=gameSettings.difficulty==='svær'?'🔥 SVÆR UDGAVE\n'+deck[promptIndex]:deck[promptIndex];document.getElementById('roundLabel').textContent=`Kort ${promptIndex+1}`;document.getElementById('remainingLabel').textContent=`${deck.length-promptIndex} tilbage`;document.getElementById('progressBar').style.width=`${((promptIndex+1)/deck.length)*100}%`;updateScore();}
-function nextPrompt(){if(timerHandle)clearInterval(timerHandle);if(promptIndex<deck.length-1){promptIndex++;}else{deck=buildDeck().sort(()=>Math.random()-.5);promptIndex=0;}showPrompt();startCardTimer();}
-function previousPrompt(){if(promptIndex>0){promptIndex--;showPrompt();}}
-function shufflePrompts(){deck=[...deck].sort(()=>Math.random()-.5);promptIndex=0;showPrompt();startCardTimer();}
-function awardCurrentPoint(){awardPoint();}
+<section id="home" class="screen active">
+  <span class="pill">DET ER BEDRE SAMMEN</span>
+  <h1>Samles.<br>Spil. Grin.</h1>
+  <p class="intro">Vælg et spil, saml vennerne, og lad aftenen begynde.</p>
+  <div id="categories" class="grid"></div>
+</section>
+
+<section id="category" class="screen">
+  <button class="back" onclick="goHome()">← Alle kategorier</button>
+  <h1 id="categoryTitle"></h1>
+  <p class="intro">Vælg det spil, I har lyst til.</p>
+  <div id="games"></div>
+</section>
+
+<section id="setup" class="screen">
+  <button class="back" onclick="showScreen('category')">← Tilbage</button>
+  <span class="pill">SPILINDSTILLINGER</span>
+  <h1 id="setupTitle"></h1>
+  <p id="setupDescription" class="intro"></p>
+  <div class="panel">
+    <label for="playerCount">Antal spillere</label>
+    <select id="playerCount" onchange="renderPlayerInputs()">
+      <option>2</option><option>3</option><option selected>4</option>
+      <option>5</option><option>6</option><option>7</option>
+      <option>8</option><option>9</option><option>10</option>
+      <option>11</option><option>12</option><option>13</option>
+      <option>14</option><option>15</option><option>16</option>
+    </select>
+    <div id="playerInputs"></div>
+  </div>
+  <div id="gameOptions" class="panel"></div>
+  <button class="primary" onclick="confirmPlayers()">Spil med disse indstillinger →</button>
+</section>
+
+<section id="secret" class="screen">
+  <span class="pill">HEMMELIGT KORT</span>
+  <h1 id="secretHeading">Giv telefonen videre</h1>
+  <p id="secretInstruction" class="intro">Kun den aktive spiller må kigge.</p>
+  <div class="card secret" id="secretCard">Tryk for at se dit kort</div>
+  <button class="primary" id="revealButton" onclick="revealSecret()">Vis mit kort</button>
+  <button class="secondary hidden" id="hideButton" onclick="hideSecret()">Skjul kort og giv videre</button>
+</section>
+
+<section id="play" class="screen">
+  <div class="row">
+    <span class="pill" id="roundLabel">RUNDE 1</span>
+    <span class="pill" id="playerLabel">SPILLER</span>
+  </div>
+  <div class="card" id="promptCard"></div>
+  <div id="timerArea" class="timer hidden">60</div>
+  <div class="row">
+    <button class="secondary" onclick="previousPrompt()">← Forrige</button>
+    <button class="secondary" onclick="nextPrompt()">Næste →</button>
+  </div>
+  <button class="primary" onclick="awardPoint()">Giv point +1</button>
+  <div class="panel">
+    <strong>Point</strong>
+    <div id="scores"></div>
+  </div>
+  <button class="secondary" onclick="toggleTimer()">Start / stop timer</button>
+  <button class="secondary" onclick="finishGame()">Afslut spil</button>
+</section>
+
+<section id="end" class="screen center">
+  <span class="pill">GODT SPILLET</span>
+  <h1>Tak for spillet!</h1>
+  <p class="intro">Her er jeres point.</p>
+  <div class="panel" id="finalScores"></div>
+  <button class="primary" onclick="goHome()">Tilbage til Gather</button>
+  <button class="secondary" onclick="restartGame()">Spil igen</button>
+</section>
+</div>
+
+<script>
+"use strict";
+
+/* SPIL OG KATEGORIER */
+const categories = [
+ {name:"Kaos og bluff",emoji:"🎭",games:[
+  ["Imposter","Find den spiller, der ikke kender det hemmelige ord."],
+  ["To sandheder og en løgn","Fortæl tre ting. Kan de andre finde løgnen?"],
+  ["Hvem lyver?","Fortæl en historie. De andre skal gætte, om den er sand."]
+ ]},
+ {name:"Grin og udfordringer",emoji:"😂",games:[
+  ["Gør det eller grin","Træk en udfordring og se, hvem der tør."],
+  ["10/10 men…","Vurdér de skøre kombinationer."],
+  ["Sig det med stil","Sig sætningen på den mest mærkelige måde."]
+ ]},
+ {name:"Venskab og dilemmaer",emoji:"💛",games:[
+  ["Kiss, Marry, Kill","Vælg mellem tre muligheder."],
+  ["Hvem er mest tilbøjelig?","Peg på den person, der passer bedst."],
+  ["Ville du hellere?","Vælg mellem to svære muligheder."]
+ ]},
+ {name:"Ord og gæt",emoji:"🗣️",games:[
+  ["Charades","Mim ordet uden at sige det."],
+  ["Tabu","Forklar ordet uden at bruge de forbudte ord."],
+  ["Hurtig association","Sig det første ord, du tænker på."]
+ ]},
+ {name:"Flirt og spicy",emoji:"🌶️",games:[
+  ["Flirt eller fakta","Svar ærligt eller flirt dig ud af det."],
+  ["Crush-kortet","Træk et spørgsmål om kærlighed og crushes."],
+  ["Red flag eller green flag","Vurdér situationerne."]
+ ]},
+ {name:"Strategi og mysterier",emoji:"🕵️",games:[
+  ["Mafia","Find mafiaen, før det er for sent."],
+  ["Fake or Fact","Gæt, om påstanden er sand eller falsk."],
+  ["Det perfekte alibi","Kan du overbevise de andre?"]
+ ]}
+];
+
+const promptBank = {
+ "To sandheder og en løgn":[
+  "Fortæl to sandheder og én løgn om dig selv.",
+  "Fortæl tre ting, du har gjort i byen. Én er løgn.",
+  "Fortæl tre ting fra din barndom. Én er løgn.",
+  "Fortæl tre ting, du aldrig har fortalt gruppen."
+ ],
+ "Hvem lyver?":[
+  "Fortæl en vild historie. Gruppen skal gætte, om den er sand.",
+  "Fortæl om din værste date. Find på detaljer, hvis du vil bluffe.",
+  "Fortæl om noget pinligt, du har oplevet."
+ ],
+ "Gør det eller grin":[
+  "Tal med accent i næste runde.",
+  "Lav din bedste kendis-efterligning.",
+  "Hold en dramatisk tale om en helt almindelig ting.",
+  "Dans i 15 sekunder uden musik.",
+  "Tal som en robot indtil din næste tur.",
+  "Få gruppen til at grine på 20 sekunder."
+ ],
+ "10/10 men…":[
+  "10/10 men personen klapper, når flyet lander.",
+  "10/10 men personen sender kun talebeskeder.",
+  "10/10 men personen har altid sandaler på.",
+  "10/10 men personen er venner med alle sine ekser.",
+  "10/10 men personen skriver 'hva så' klokken 03."
+ ],
+ "Sig det med stil":[
+  "Sig 'jeg elsker pizza' som en operasanger.",
+  "Sig 'det var ikke mig' som en desperat skurk.",
+  "Sig 'godmorgen' som en meget sur lærer.",
+  "Sig 'jeg har en plan' som en actionhelt."
+ ],
+ "Kiss, Marry, Kill":[
+  "Vælg Kiss, Marry og Kill mellem tre kendte personer.",
+  "Vælg tre personer fra gruppen – hvis alle er med på det.",
+  "Vælg mellem tre fiktive karakterer."
+ ],
+ "Hvem er mest tilbøjelig?":[
+  "Hvem er mest tilbøjelig til at blive kendt?",
+  "Hvem er mest tilbøjelig til at glemme sin egen fødselsdag?",
+  "Hvem er mest tilbøjelig til at flytte til udlandet?",
+  "Hvem er mest tilbøjelig til at blive gift først?",
+  "Hvem er mest tilbøjelig til at komme for sent?"
+ ],
+ "Ville du hellere?":[
+  "Ville du hellere kunne læse tanker eller se ind i fremtiden?",
+  "Ville du hellere aldrig bruge sociale medier eller aldrig se film?",
+  "Ville du hellere være rig eller berømt?",
+  "Ville du hellere rejse 100 år tilbage eller 100 år frem?",
+  "Ville du hellere afsløre din søgehistorik eller dine beskeder?"
+ ],
+ "Charades":[
+  "En pingvin på skiferie","En person, der vinder i lotto",
+  "En kat, der er bange for en agurk","En meget dårlig tjener",
+  "En zombie til jobsamtale","En baby, der lærer at gå"
+ ],
+ "Tabu":[
+  "Forklar: Sommer. Du må ikke sige sol, ferie eller varmt.",
+  "Forklar: Pizza. Du må ikke sige ost, dej eller Italien.",
+  "Forklar: Telefon. Du må ikke sige ringe, skærm eller app.",
+  "Forklar: Kærlighed. Du må ikke sige hjerte, date eller følelser."
+ ],
+ "Hurtig association":[
+  "Sig det første ord, du tænker på, når du hører: ferie.",
+  "Sig det første ord, du tænker på, når du hører: kærlighed.",
+  "Sig det første ord, du tænker på, når du hører: fest.",
+  "Sig det første ord, du tænker på, når du hører: penge."
+ ],
+ "Flirt eller fakta":[
+  "Hvad er det mest flirtende, du nogensinde har gjort?",
+  "Hvad er din største turn-on?",
+  "Har du nogensinde haft et crush på en ven?",
+  "Hvad er din værste flirt-historie?"
+ ],
+ "Crush-kortet":[
+  "Hvem var dit første crush?",
+  "Hvad lægger du først mærke til ved en person?",
+  "Har du nogensinde stalket et crush på sociale medier?",
+  "Hvad er den bedste måde at invitere dig på en date?"
+ ],
+ "Red flag eller green flag":[
+  "Personen er venner med alle sine ekser.",
+  "Personen skriver godmorgen hver dag.",
+  "Personen følger 2.000 mennesker på Instagram.",
+  "Personen kan indrømme, når de tager fejl.",
+  "Personen kommer altid 20 minutter for sent."
+ ],
+ "Fake or Fact":[
+  "Blæksprutter har tre hjerter. (FAKTUM)",
+  "Guld kan spises. (FAKTUM)",
+  "Mennesker har fire lunger. (FAKE)",
+  "En dag på Venus er længere end et år på Venus. (FAKTUM)",
+  "Flagermus er blinde. (FAKE)"
+ ],
+ "Det perfekte alibi":[
+  "Du er blevet set ved et forsvundet kagefad. Forklar dig.",
+  "Du kom tre timer for sent. Hvad er din forklaring?",
+  "Du har ødelagt noget dyrt. Overbevis gruppen om, at det ikke var dig.",
+  "Du blev set snige dig ud klokken 04. Fortæl hvorfor."
+ ]
+};
+
+const themes = {
+ blandet:["blandet"],
+ fest:["fest","musik","dans","drinks"],
+ venner:["venner","venskab","gruppe"],
+ spicy:["spicy","flirt","crush"],
+ familie:["familie","barndom"]
+};
+
+let currentCategory=null;
+let currentGame=null;
+let players=[];
+let scores={};
+let settings={};
+let deck=[];
+let cardIndex=0;
+let currentPlayer=0;
+let secretCards=[];
+let secretIndex=0;
+let secretRevealed=false;
+let timerValue=60;
+let timerInterval=null;
+let timerRunning=false;
+
+/* SKÆRME OG KATEGORIER */
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+function goHome(){stopTimer();showScreen("home");}
+function renderCategories(){
+ const box=document.getElementById("categories");
+ box.innerHTML="";
+ categories.forEach((cat,i)=>{
+  const b=document.createElement("button");
+  b.className="category";
+  b.innerHTML=`<span class="emoji">${cat.emoji}</span><strong>${cat.name}</strong><small>${cat.games.length} spil</small>`;
+  b.onclick=()=>showCategory(i);
+  box.appendChild(b);
+ });
+}
+function showCategory(i){
+ currentCategory=categories[i];
+ document.getElementById("categoryTitle").textContent=currentCategory.name;
+ const box=document.getElementById("games");
+ box.innerHTML="";
+ currentCategory.games.forEach(([name,description])=>{
+  const b=document.createElement("button");
+  b.className="game";
+  b.innerHTML=`<strong>${name} →</strong><small>${description}</small>`;
+  b.onclick=()=>showSetup(name,description);
+  box.appendChild(b);
+ });
+ showScreen("category");
+}
+
+/* OPSÆTNING */
+function showSetup(name,description){
+ currentGame={title:name,description};
+ document.getElementById("setupTitle").textContent=name;
+ document.getElementById("setupDescription").textContent=description;
+ document.getElementById("playerCount").value="4";
+ renderPlayerInputs();
+ renderGameOptions();
+ showScreen("setup");
+}
+function renderPlayerInputs(){
+ const count=Number(document.getElementById("playerCount").value);
+ const box=document.getElementById("playerInputs");
+ box.innerHTML="<label>Spillernes navne</label>";
+ for(let i=0;i<count;i++){
+  const input=document.createElement("input");
+  input.className="player-input";
+  input.placeholder="Spiller "+(i+1);
+  input.value="";
+  input.maxLength=24;
+  input.id="player"+i;
+  box.appendChild(input);
+ }
+}
+function renderGameOptions(){
+ const box=document.getElementById("gameOptions");
+ let html="";
+ html+=`<label for="difficulty">Sværhedsgrad</label>
+ <select id="difficulty">
+ <option value="let">Let</option><option value="normal" selected>Normal</option><option value="svær">Svær</option>
+ </select>`;
+ html+=`<label for="theme">Tema</label>
+ <select id="theme">
+ <option value="blandet">Blandet</option><option value="fest">Fest</option>
+ <option value="venner">Venner</option><option value="spicy">Spicy</option>
+ <option value="familie">Familie</option>
+ </select>`;
+ html+=`<label for="rounds">Antal runder / kort</label>
+ <select id="rounds"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select>`;
+ html+=`<label for="seconds">Tid pr. tur</label>
+ <select id="seconds"><option value="30">30 sekunder</option><option value="60" selected>60 sekunder</option><option value="90">90 sekunder</option><option value="120">2 minutter</option></select>`;
+ if(currentGame.title==="Imposter"){
+  html+=`<label for="imposterCount">Antal impostere</label>
+  <select id="imposterCount"><option value="1">1 imposter</option><option value="2">2 impostere</option><option value="3">3 impostere</option></select>
+  <label for="hintLevel">Hint til imposter</label>
+  <select id="hintLevel"><option value="let">Let hint</option><option value="normal" selectedNorm>Normalt hint</option><option value="svær">Svært hint</option><option value="ingen">Intet hint</option></select>`;
+ }
+ if(currentGame.title==="Mafia"){
+  html+=`<label for="mafiaCount">Antal mafiaer</label>
+  <select id="mafiaCount"><option value="1">1 mafia</option><option value="2">2 mafiaer</option><option value="3">3 mafiaer</option></select>
+  <label for="detective">Detektiv</label>
+  <select id="detective"><option value="ja">Med detektiv</option><option value="nej">Uden detektiv</option></select>
+  <label for="doctor">Læge</label>
+  <select id="doctor"><option value="ja">Med læge</option><option value="nej">Uden læge</option></select>`;
+ }
+ if(currentGame.title==="Charades"||currentGame.title==="Tabu"){
+  html+=`<label for="teamMode">Spilform</label><select id="teamMode"><option value="individuelt">Individuelt</option><option value="hold">Hold</option></select>`;
+ }
+ if(["Imposter","Mafia"].includes(currentGame.title)===false){
+  html+=`<label for="customCards">Egne kort eller spørgsmål (ét pr. linje)</label>
+  <textarea id="customCards" rows="3" placeholder="Skriv dine egne spørgsmål her..."></textarea>`;
+ }
+ box.innerHTML=html;
+}
+
+/* START SPIL */
+function confirmPlayers(){
+ try{
+  const count=Number(document.getElementById("playerCount").value);
+  players=[];
+  for(let i=0;i<count;i++){
+   const input=document.getElementById("player"+i);
+   players.push(input && input.value.trim()?input.value.trim():"Spiller "+(i+1));
+  }
+  if(players.length<2){alert("I skal være mindst 2 spillere.");return;}
+  if(new Set(players.map(p=>p.toLowerCase())).size!==players.length){
+   alert("Giv hver spiller et unikt navn.");return;
+  }
+  settings={
+   difficulty:document.getElementById("difficulty").value,
+   theme:document.getElementById("theme").value,
+   rounds:Number(document.getElementById("rounds").value),
+   seconds:Number(document.getElementById("seconds").value),
+   imposterCount:Number(document.getElementById("imposterCount")?.value||1),
+   hintLevel:document.getElementById("hintLevel")?.value||"normal",
+   mafiaCount:Number(document.getElementById("mafiaCount")?.value||1),
+   detective:document.getElementById("detective")?.value==="ja",
+   doctor:document.getElementById("doctor")?.value==="ja",
+   customCards:document.getElementById("customCards")?.value.split("\n").map(x=>x.trim()).filter(Boolean)||[]
+  };
+  scores={};
+  players.forEach(p=>scores[p]=0);
+  currentPlayer=0;
+  cardIndex=0;
+  if(currentGame.title==="Imposter"||currentGame.title==="Mafia"){
+   prepareSecretCards();
+   showSecretTurn();
+  }else{
+   beginPrompts();
+  }
+ }catch(error){
+  alert("Der opstod en fejl ved start: "+error.message);
+  console.error(error);
+ }
+}
+
+/* IMPOSTER OG MAFIA */
+const wordGroups={
+ fest:["Karaoke","Natklub","Festival","Dansegulv","DJ","Diskotek","Konfetti"],
+ mad:["Pizza","Sushi","Burger","Pandekager","Is","Popcorn","Tacos"],
+ steder:["Strand","Lufthavn","Skole","Biograf","Restaurant","Hotel","Supermarked"],
+ dyr:["Pingvin","Giraf","Delfin","Løve","Kænguru","Elefant","Flamingo"],
+ blandet:["Paraply","Tandbørste","Solbriller","Fjernbetjening","Kuffert","Cykel","Kamera"]
+};
+function prepareSecretCards(){
+ secretCards=[];
+ secretIndex=0;
+ if(currentGame.title==="Imposter"){
+  const group=wordGroups[settings.theme]||wordGroups.blandet;
+  const word=group[Math.floor(Math.random()*group.length)];
+  let imposters=players.map((p,i)=>i).sort(()=>Math.random()-.5).slice(0,Math.min(settings.imposterCount,players.length-1));
+  players.forEach((p,i)=>{
+   if(imposters.includes(i)){
+    let hint="";
+    if(settings.hintLevel==="let")hint="Hint: Det er noget, man ofte møder i hverdagen.";
+    if(settings.hintLevel==="normal")hint="Hint: Tænk på kategorien.";
+    if(settings.hintLevel==="svær")hint="Hint: Du skal gætte dig frem.";
+    secretCards.push({player:p,role:"IMPOSTER",hint});
+   }else{
+    secretCards.push({player:p,role:word,hint:"Husk ordet. Du må ikke vise det til de andre."});
+   }
+  });
+ }else{
+  const roles=[];
+  for(let i=0;i<Math.min(settings.mafiaCount,players.length-1);i++)roles.push("MAFIA");
+  if(settings.detective&&roles.length<players.length-1)roles.push("DETEKTIV");
+  if(settings.doctor&&roles.length<players.length-1)roles.push("LÆGE");
+  while(roles.length<players.length)roles.push("BORGER");
+  roles.sort(()=>Math.random()-.5);
+  players.forEach((p,i)=>secretCards.push({player:p,role:roles[i],hint:"Husk din rolle. Hold den hemmelig."}));
+ }
+}
+function showSecretTurn(){
+ if(secretIndex>=secretCards.length){beginPrompts();return;}
+ secretRevealed=false;
+ const item=secretCards[secretIndex];
+ document.getElementById("secretHeading").textContent=item.player+" – din tur";
+ document.getElementById("secretInstruction").textContent="Giv telefonen til "+item.player+". Kun denne spiller må kigge.";
+ document.getElementById("secretCard").textContent="Tryk på knappen for at se dit hemmelige kort.";
+ document.getElementById("secretCard").classList.add("secret");
+ document.getElementById("revealButton").classList.remove("hidden");
+ document.getElementById("hideButton").classList.add("hidden");
+ showScreen("secret");
+}
+function revealSecret(){
+ if(secretRevealed)return;
+ secretRevealed=true;
+ const item=secretCards[secretIndex];
+ document.getElementById("secretCard").innerHTML="<div><div style='font-size:15px;margin-bottom:12px'>DIN HEMMELIGE ROLLE</div><div style='font-size:32px'>"+escapeHTML(item.role)+"</div><p style='font-size:14px;font-weight:400'>"+escapeHTML(item.hint)+"</p></div>";
+ document.getElementById("revealButton").classList.add("hidden");
+ document.getElementById("hideButton").classList.remove("hidden");
+}
+function hideSecret(){
+ secretIndex++;
+ showSecretTurn();
+}
+
+/* KORT OG SPØRGSMÅL */
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function shuffle(array){
+ for(let i=array.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [array[i],array[j]]=[array[j],array[i]];
+ }
+ return array;
+}
+function beginPrompts(){
+ stopTimer();
+ let source=promptBank[currentGame.title]||[];
+ if(currentGame.title==="Imposter"){
+  source=["Alle spillere skal beskrive det hemmelige ord uden at sige selve ordet. Find imposteren!","Tag en runde, hvor alle giver ét hint. Diskutér derefter, hvem der er imposter."];
+ }
+ if(currentGame.title==="Mafia"){
+  source=["NAT: Alle lukker øjnene. Mafiaen vælger i hemmelighed et offer.","DAG: Alle åbner øjnene. Diskutér, hvem I tror er mafia.","DETektiv: Undersøg en spiller. Lægen kan beskytte en spiller."];
+ }
+ if(currentGame.title==="Flirt eller fakta"||currentGame.title==="Crush-kortet"){
+  source=promptBank[currentGame.title];
+ }
+ if(currentGame.title==="Imposter"||currentGame.title==="Mafia"){
+  source=source.concat(promptBank["Hvem er mest tilbøjelig?"]);
+ }
+ deck=shuffle([...source,...settings.customCards]);
+ if(deck.length===0)deck=["Fortæl noget sjovt om dig selv."];
+ while(deck.length<settings.rounds)deck=deck.concat(shuffle([...source]));
+ deck=deck.slice(0,settings.rounds);
+ cardIndex=0;
+ currentPlayer=0;
+ showPrompt();
+ showScreen("play");
+}
+function showPrompt(){
+ if(!deck.length)return;
+ document.getElementById("roundLabel").textContent="KORT "+(cardIndex+1)+" / "+deck.length;
+ document.getElementById("playerLabel").textContent=players[currentPlayer].toUpperCase();
+ document.getElementById("promptCard").textContent=deck[cardIndex];
+ renderScores();
+}
+function nextPrompt(){
+ if(cardIndex<deck.length-1){
+  cardIndex++;
+ }else{
+  cardIndex=0;
+  currentPlayer=(currentPlayer+1)%players.length;
+  deck=shuffle(deck);
+ }
+ showPrompt();
+}
+function previousPrompt(){
+ cardIndex=Math.max(0,cardIndex-1);
+ showPrompt();
+}
+function awardPoint(){
+ scores[players[currentPlayer]]++;
+ renderScores();
+ nextPrompt();
+}
+function renderScores(){
+ const box=document.getElementById("scores");
+ box.innerHTML=players.map(p=>`<div class="scoreline"><span>${escapeHTML(p)}</span><strong>${scores[p]||0}</strong></div>`).join("");
+}
+
+/* TIMER */
+function toggleTimer(){
+ if(timerRunning){stopTimer();return;}
+ timerValue=settings.seconds||60;
+ timerRunning=true;
+ document.getElementById("timerArea").classList.remove("hidden");
+ document.getElementById("timerArea").textContent=timerValue;
+ timerInterval=setInterval(()=>{
+  timerValue--;
+  document.getElementById("timerArea").textContent=timerValue;
+  if(timerValue<=0){
+   stopTimer();
+   document.getElementById("timerArea").textContent="TID!";
+  }
+ },1000);
+}
+function stopTimer(){
+ if(timerInterval)clearInterval(timerInterval);
+ timerInterval=null;
+ timerRunning=false;
+}
+function finishGame(){
+ stopTimer();
+ document.getElementById("finalScores").innerHTML=
+  [...players].sort((a,b)=>scores[b]-scores[a]).map(p=>
+   `<div class="scoreline"><span>${escapeHTML(p)}</span><strong>${scores[p]||0} point</strong></div>`
+  ).join("");
+ showScreen("end");
+}
+function restartGame(){
+ currentPlayer=0;
+ cardIndex=0;
+ players.forEach(p=>scores[p]=0);
+ if(currentGame.title==="Imposter"||currentGame.title==="Mafia"){
+  prepareSecretCards();
+  showSecretTurn();
+ }else{
+  beginPrompts();
+ }
+}
 renderCategories();
-</script>function confirmPlayers() {
-  readGameSettings();
-
-  players = [...document.querySelectorAll('#nameFields input')]
-    .map((input, i) => input.value.trim() || `Spiller ${i + 1}`);
-
-  if (players.length < 2) {
-    alert('Du skal bruge mindst 2 spillere.');
-    return;
-  }
-
-  scores = {};
-  players.forEach(player => scores[player] = 0);
-
-  if (currentGame.title === 'Imposter' || currentGame.title === 'Mafia') {
-    prepareSecretCards();
-    showSecretTurn();
-  } else {
-    beginPrompts();
-  }
-}</body></html>
+</script>
+</body>
+</html>
