@@ -3,629 +3,390 @@
 <html lang="da">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4B3027">
-<title>Gather – Party Games</title>
+<title>Gather — Party Games</title>
 <style>
-:root {
-  --brown:#4B3027;
-  --cream:#F3E9D8;
-  --paper:#FBF6ED;
-  --muted:#8B7568;
-  --line:#E5D8C7;
-}
+:root{--brown:#4B3027;--cream:#F3E9D8;--paper:#FBF6ED;--muted:#927B6C;--line:#E6D9C8;--accent:#B47D5D}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--cream);color:var(--brown);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
+body{margin:0;background:var(--cream);color:var(--brown);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.app{max-width:620px;margin:auto;min-height:100vh;padding:22px 18px 45px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
-.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}
-.logo span{color:#A8795C}
-.small{font-size:12px;color:var(--muted)}
-.screen{display:none}
-.screen.active{display:block}
-h1{font-size:34px;line-height:1.08;letter-spacing:-1.4px;margin:10px 0}
-h2{font-size:23px;margin:10px 0}
+.app{max-width:620px;margin:auto;min-height:100vh;padding:20px 17px 45px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.logo{font-size:29px;font-weight:950;letter-spacing:-2px}
+.logo span{color:var(--accent)}
+.mini{font-size:11px;letter-spacing:2px;color:var(--muted)}
+.screen{display:none}.screen.active{display:block}
+h1{font-size:35px;line-height:1.08;letter-spacing:-1.5px;margin:12px 0}
+h2{font-size:24px;margin:12px 0}
 p{line-height:1.5}
-.intro{color:var(--muted);margin:8px 0 24px}
+.sub{color:var(--muted);margin:8px 0 22px}
+.pill{display:inline-block;border-radius:30px;padding:7px 11px;background:#E9DCCB;font-size:11px;font-weight:800;letter-spacing:.5px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.category,.game,.panel,.card{
-  background:var(--paper);border:1px solid var(--line);
-  border-radius:19px;padding:17px;
-}
-.category{min-height:125px;text-align:left;color:var(--brown)}
-.category .emoji{font-size:27px;display:block;margin-bottom:13px}
-.category strong{display:block;font-size:16px}
-.category small{color:var(--muted)}
-.game{width:100%;text-align:left;margin:8px 0;color:var(--brown)}
-.game strong{display:block;font-size:16px;margin-bottom:5px}
-.game small{color:var(--muted)}
+.category,.game,.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.category{text-align:left;padding:17px;min-height:125px;color:var(--brown)}
+.category .emoji{font-size:27px;display:block;margin-bottom:12px}
+.category strong{display:block;font-size:15px}
+.category small,.game small{color:var(--muted);display:block;margin-top:5px}
+.game{display:block;width:100%;padding:17px;text-align:left;margin:9px 0;color:var(--brown)}
+.game strong{font-size:16px}
 .back{border:0;background:transparent;color:var(--muted);padding:8px 0;margin-bottom:12px}
-.panel{margin:14px 0}
-label{display:block;font-weight:700;font-size:14px;margin:15px 0 7px}
-input,select,textarea{
-  width:100%;padding:13px;border:1px solid var(--line);
-  border-radius:11px;background:white;color:var(--brown);
-}
-button.primary,.primary{
-  display:block;width:100%;padding:15px;border:0;border-radius:13px;
-  background:var(--brown);color:white;font-weight:800;margin-top:17px;
-}
-button.secondary{
-  width:100%;padding:13px;border:1px solid var(--line);
-  border-radius:12px;background:var(--paper);color:var(--brown);
-  font-weight:700;margin-top:9px;
-}
+.panel{padding:16px;margin:13px 0}
+label{display:block;font-weight:750;font-size:13px;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--brown)}
+.player-input{margin:5px 0}
+.primary,.secondary{width:100%;padding:15px;border-radius:13px;font-weight:800;margin-top:12px}
+.primary{border:0;background:var(--brown);color:white}
+.secondary{border:1px solid var(--line);background:var(--paper);color:var(--brown)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.player-input{margin:7px 0}
-.card{
-  min-height:190px;display:flex;align-items:center;justify-content:center;
-  text-align:center;font-size:25px;font-weight:800;line-height:1.3;
-  padding:25px;margin:18px 0;
-}
-.secret{background:var(--brown);color:var(--paper);border-color:var(--brown)}
+.card{min-height:190px;padding:24px;margin:17px 0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;line-height:1.35;font-weight:800}
+.secret{background:var(--brown);color:white;border-color:var(--brown)}
 .center{text-align:center}
-.big{font-size:45px;font-weight:900}
-.muted{color:var(--muted)}
-.pill{display:inline-block;padding:6px 10px;border-radius:30px;background:#EADBC9;font-size:12px;font-weight:700}
+.big{font-size:42px;font-weight:900}
 .scoreline{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
-.timer{font-size:30px;font-weight:900;text-align:center;margin:10px}
+.timer{font-size:34px;font-weight:900;text-align:center;margin:12px}
 .hidden{display:none!important}
-@media(max-width:370px){.grid{grid-template-columns:1fr}.app{padding:16px}}
+.muted{color:var(--muted)}
+@media(max-width:360px){.app{padding:15px 12px}.grid{gap:8px}.category{padding:13px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header>
-  <div class="logo">gather<span>.</span></div>
-  <div class="small">PARTY GAMES</div>
-</header>
+<header><div class="logo">gather<span>.</span></div><div class="mini">PARTY GAMES</div></header>
 
 <section id="home" class="screen active">
-  <span class="pill">DET ER BEDRE SAMMEN</span>
-  <h1>Samles.<br>Spil. Grin.</h1>
-  <p class="intro">Vælg et spil, saml vennerne, og lad aftenen begynde.</p>
-  <div id="categories" class="grid"></div>
+<span class="pill">DET ER BEDRE SAMMEN</span>
+<h1>Samles.<br>Spil. Grin.</h1>
+<p class="sub">Vælg et spil, saml vennerne, og lad aftenen begynde.</p>
+<div id="categories" class="grid"></div>
 </section>
 
 <section id="category" class="screen">
-  <button class="back" onclick="goHome()">← Alle kategorier</button>
-  <h1 id="categoryTitle"></h1>
-  <p class="intro">Vælg det spil, I har lyst til.</p>
-  <div id="games"></div>
+<button class="back" onclick="goHome()">← Alle kategorier</button>
+<h1 id="categoryTitle"></h1>
+<p class="sub">Vælg jeres spil.</p>
+<div id="games"></div>
 </section>
 
 <section id="setup" class="screen">
-  <button class="back" onclick="showScreen('category')">← Tilbage</button>
-  <span class="pill">SPILINDSTILLINGER</span>
-  <h1 id="setupTitle"></h1>
-  <p id="setupDescription" class="intro"></p>
-  <div class="panel">
-    <label for="playerCount">Antal spillere</label>
-    <select id="playerCount" onchange="renderPlayerInputs()">
-      <option>2</option><option>3</option><option selected>4</option>
-      <option>5</option><option>6</option><option>7</option>
-      <option>8</option><option>9</option><option>10</option>
-      <option>11</option><option>12</option><option>13</option>
-      <option>14</option><option>15</option><option>16</option>
-    </select>
-    <div id="playerInputs"></div>
-  </div>
-  <div id="gameOptions" class="panel"></div>
-  <button class="primary" onclick="confirmPlayers()">Spil med disse indstillinger →</button>
+<button class="back" onclick="showScreen('category')">← Tilbage</button>
+<span class="pill">SPILINDSTILLINGER</span>
+<h1 id="setupTitle"></h1>
+<p id="setupDescription" class="sub"></p>
+<div class="panel">
+<label for="playerCount">Antal spillere</label>
+<select id="playerCount" onchange="renderPlayers()">
+<option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option>
+</select>
+<div id="playerInputs"></div>
+</div>
+<div class="panel" id="options"></div>
+<button class="primary" onclick="confirmPlayers()">Spil med disse indstillinger →</button>
 </section>
 
 <section id="secret" class="screen">
-  <span class="pill">HEMMELIGT KORT</span>
-  <h1 id="secretHeading">Giv telefonen videre</h1>
-  <p id="secretInstruction" class="intro">Kun den aktive spiller må kigge.</p>
-  <div class="card secret" id="secretCard">Tryk for at se dit kort</div>
-  <button class="primary" id="revealButton" onclick="revealSecret()">Vis mit kort</button>
-  <button class="secondary hidden" id="hideButton" onclick="hideSecret()">Skjul kort og giv videre</button>
+<span class="pill">HEMMELIGT KORT</span>
+<h1 id="secretTitle">Din tur</h1>
+<p id="secretDescription" class="sub">Kun den aktive spiller må kigge.</p>
+<div id="secretCard" class="card secret">Dit kort er klar.</div>
+<button id="revealBtn" class="primary" onclick="revealSecret()">Vis mit kort</button>
+<button id="hideBtn" class="secondary hidden" onclick="hideSecret()">Skjul kort og giv videre</button>
 </section>
 
 <section id="play" class="screen">
-  <div class="row">
-    <span class="pill" id="roundLabel">RUNDE 1</span>
-    <span class="pill" id="playerLabel">SPILLER</span>
-  </div>
-  <div class="card" id="promptCard"></div>
-  <div id="timerArea" class="timer hidden">60</div>
-  <div class="row">
-    <button class="secondary" onclick="previousPrompt()">← Forrige</button>
-    <button class="secondary" onclick="nextPrompt()">Næste →</button>
-  </div>
-  <button class="primary" onclick="awardPoint()">Giv point +1</button>
-  <div class="panel">
-    <strong>Point</strong>
-    <div id="scores"></div>
-  </div>
-  <button class="secondary" onclick="toggleTimer()">Start / stop timer</button>
-  <button class="secondary" onclick="finishGame()">Afslut spil</button>
+<div class="row"><span class="pill" id="roundLabel"></span><span class="pill" id="playerLabel"></span></div>
+<div id="prompt" class="card"></div>
+<div id="timer" class="timer hidden">60</div>
+<div class="row">
+<button class="secondary" onclick="previousCard()">← Forrige</button>
+<button class="secondary" onclick="nextCard()">Næste →</button>
+</div>
+<button class="primary" onclick="givePoint()">Giv point +1</button>
+<div class="panel"><strong>Point</strong><div id="scores"></div></div>
+<button class="secondary" onclick="toggleTimer()">Start / stop timer</button>
+<button class="secondary" onclick="finishGame()">Afslut spil</button>
 </section>
 
 <section id="end" class="screen center">
-  <span class="pill">GODT SPILLET</span>
-  <h1>Tak for spillet!</h1>
-  <p class="intro">Her er jeres point.</p>
-  <div class="panel" id="finalScores"></div>
-  <button class="primary" onclick="goHome()">Tilbage til Gather</button>
-  <button class="secondary" onclick="restartGame()">Spil igen</button>
+<span class="pill">GODT SPILLET</span>
+<h1>Tak for spillet!</h1>
+<p class="sub">Her er jeres point.</p>
+<div class="panel" id="finalScores"></div>
+<button class="primary" onclick="restartGame()">Spil igen</button>
+<button class="secondary" onclick="goHome()">Til forsiden</button>
 </section>
 </div>
 
 <script>
 "use strict";
 
-/* SPIL OG KATEGORIER */
-const categories = [
- {name:"Kaos og bluff",emoji:"🎭",games:[
-  ["Imposter","Find den spiller, der ikke kender det hemmelige ord."],
-  ["To sandheder og en løgn","Fortæl tre ting. Kan de andre finde løgnen?"],
-  ["Hvem lyver?","Fortæl en historie. De andre skal gætte, om den er sand."]
- ]},
- {name:"Grin og udfordringer",emoji:"😂",games:[
-  ["Gør det eller grin","Træk en udfordring og se, hvem der tør."],
-  ["10/10 men…","Vurdér de skøre kombinationer."],
-  ["Sig det med stil","Sig sætningen på den mest mærkelige måde."]
- ]},
- {name:"Venskab og dilemmaer",emoji:"💛",games:[
-  ["Kiss, Marry, Kill","Vælg mellem tre muligheder."],
-  ["Hvem er mest tilbøjelig?","Peg på den person, der passer bedst."],
-  ["Ville du hellere?","Vælg mellem to svære muligheder."]
- ]},
- {name:"Ord og gæt",emoji:"🗣️",games:[
-  ["Charades","Mim ordet uden at sige det."],
-  ["Tabu","Forklar ordet uden at bruge de forbudte ord."],
-  ["Hurtig association","Sig det første ord, du tænker på."]
- ]},
- {name:"Flirt og spicy",emoji:"🌶️",games:[
-  ["Flirt eller fakta","Svar ærligt eller flirt dig ud af det."],
-  ["Crush-kortet","Træk et spørgsmål om kærlighed og crushes."],
-  ["Red flag eller green flag","Vurdér situationerne."]
- ]},
- {name:"Strategi og mysterier",emoji:"🕵️",games:[
-  ["Mafia","Find mafiaen, før det er for sent."],
-  ["Fake or Fact","Gæt, om påstanden er sand eller falsk."],
-  ["Det perfekte alibi","Kan du overbevise de andre?"]
- ]}
+const categories=[
+{name:"Kaos og bluff",emoji:"🎭",games:[
+["Imposter","Find den spiller, der ikke kender det hemmelige ord."],
+["To sandheder og en løgn","Fortæl tre ting. Kan de andre finde løgnen?"],
+["Hvem lyver?","Fortæl en historie. De andre skal gætte, om den er sand."]]},
+{name:"Grin og udfordringer",emoji:"😂",games:[
+["Gør det eller grin","Træk en udfordring og se, hvem der tør."],
+["10/10 men…","Vurdér de skøre kombinationer."],
+["Sig det med stil","Sig sætningen på den mest mærkelige måde."]]},
+{name:"Venskab og dilemmaer",emoji:"💛",games:[
+["Kiss, Marry, Kill","Vælg mellem tre muligheder."],
+["Hvem er mest tilbøjelig?","Peg på den person, der passer bedst."],
+["Ville du hellere?","Vælg mellem to svære muligheder."]]},
+{name:"Ord og gæt",emoji:"🗣️",games:[
+["Charades","Mim ordet uden at sige det."],
+["Tabu","Forklar ordet uden at bruge de forbudte ord."],
+["Hurtig association","Sig det første ord, du tænker på."]]},
+{name:"Flirt og spicy",emoji:"🌶️",games:[
+["Flirt eller fakta","Svar ærligt eller flirt dig ud af det."],
+["Crush-kortet","Træk et spørgsmål om kærlighed og crushes."],
+["Red flag eller green flag","Vurdér situationerne."]]},
+{name:"Strategi og mysterier",emoji:"🕵️",games:[
+["Mafia","Find mafiaen, før det er for sent."],
+["Fake or Fact","Gæt, om påstanden er sand eller falsk."],
+["Det perfekte alibi","Kan du overbevise de andre?"]]}
 ];
 
-const promptBank = {
- "To sandheder og en løgn":[
-  "Fortæl to sandheder og én løgn om dig selv.",
-  "Fortæl tre ting, du har gjort i byen. Én er løgn.",
-  "Fortæl tre ting fra din barndom. Én er løgn.",
-  "Fortæl tre ting, du aldrig har fortalt gruppen."
- ],
- "Hvem lyver?":[
-  "Fortæl en vild historie. Gruppen skal gætte, om den er sand.",
-  "Fortæl om din værste date. Find på detaljer, hvis du vil bluffe.",
-  "Fortæl om noget pinligt, du har oplevet."
- ],
- "Gør det eller grin":[
-  "Tal med accent i næste runde.",
-  "Lav din bedste kendis-efterligning.",
-  "Hold en dramatisk tale om en helt almindelig ting.",
-  "Dans i 15 sekunder uden musik.",
-  "Tal som en robot indtil din næste tur.",
-  "Få gruppen til at grine på 20 sekunder."
- ],
- "10/10 men…":[
-  "10/10 men personen klapper, når flyet lander.",
-  "10/10 men personen sender kun talebeskeder.",
-  "10/10 men personen har altid sandaler på.",
-  "10/10 men personen er venner med alle sine ekser.",
-  "10/10 men personen skriver 'hva så' klokken 03."
- ],
- "Sig det med stil":[
-  "Sig 'jeg elsker pizza' som en operasanger.",
-  "Sig 'det var ikke mig' som en desperat skurk.",
-  "Sig 'godmorgen' som en meget sur lærer.",
-  "Sig 'jeg har en plan' som en actionhelt."
- ],
- "Kiss, Marry, Kill":[
-  "Vælg Kiss, Marry og Kill mellem tre kendte personer.",
-  "Vælg tre personer fra gruppen – hvis alle er med på det.",
-  "Vælg mellem tre fiktive karakterer."
- ],
- "Hvem er mest tilbøjelig?":[
-  "Hvem er mest tilbøjelig til at blive kendt?",
-  "Hvem er mest tilbøjelig til at glemme sin egen fødselsdag?",
-  "Hvem er mest tilbøjelig til at flytte til udlandet?",
-  "Hvem er mest tilbøjelig til at blive gift først?",
-  "Hvem er mest tilbøjelig til at komme for sent?"
- ],
- "Ville du hellere?":[
-  "Ville du hellere kunne læse tanker eller se ind i fremtiden?",
-  "Ville du hellere aldrig bruge sociale medier eller aldrig se film?",
-  "Ville du hellere være rig eller berømt?",
-  "Ville du hellere rejse 100 år tilbage eller 100 år frem?",
-  "Ville du hellere afsløre din søgehistorik eller dine beskeder?"
- ],
- "Charades":[
-  "En pingvin på skiferie","En person, der vinder i lotto",
-  "En kat, der er bange for en agurk","En meget dårlig tjener",
-  "En zombie til jobsamtale","En baby, der lærer at gå"
- ],
- "Tabu":[
-  "Forklar: Sommer. Du må ikke sige sol, ferie eller varmt.",
-  "Forklar: Pizza. Du må ikke sige ost, dej eller Italien.",
-  "Forklar: Telefon. Du må ikke sige ringe, skærm eller app.",
-  "Forklar: Kærlighed. Du må ikke sige hjerte, date eller følelser."
- ],
- "Hurtig association":[
-  "Sig det første ord, du tænker på, når du hører: ferie.",
-  "Sig det første ord, du tænker på, når du hører: kærlighed.",
-  "Sig det første ord, du tænker på, når du hører: fest.",
-  "Sig det første ord, du tænker på, når du hører: penge."
- ],
- "Flirt eller fakta":[
-  "Hvad er det mest flirtende, du nogensinde har gjort?",
-  "Hvad er din største turn-on?",
-  "Har du nogensinde haft et crush på en ven?",
-  "Hvad er din værste flirt-historie?"
- ],
- "Crush-kortet":[
-  "Hvem var dit første crush?",
-  "Hvad lægger du først mærke til ved en person?",
-  "Har du nogensinde stalket et crush på sociale medier?",
-  "Hvad er den bedste måde at invitere dig på en date?"
- ],
- "Red flag eller green flag":[
-  "Personen er venner med alle sine ekser.",
-  "Personen skriver godmorgen hver dag.",
-  "Personen følger 2.000 mennesker på Instagram.",
-  "Personen kan indrømme, når de tager fejl.",
-  "Personen kommer altid 20 minutter for sent."
- ],
- "Fake or Fact":[
-  "Blæksprutter har tre hjerter. (FAKTUM)",
-  "Guld kan spises. (FAKTUM)",
-  "Mennesker har fire lunger. (FAKE)",
-  "En dag på Venus er længere end et år på Venus. (FAKTUM)",
-  "Flagermus er blinde. (FAKE)"
- ],
- "Det perfekte alibi":[
-  "Du er blevet set ved et forsvundet kagefad. Forklar dig.",
-  "Du kom tre timer for sent. Hvad er din forklaring?",
-  "Du har ødelagt noget dyrt. Overbevis gruppen om, at det ikke var dig.",
-  "Du blev set snige dig ud klokken 04. Fortæl hvorfor."
- ]
+const bank={
+"To sandheder og en løgn":["Fortæl to sandheder og én løgn om dig selv.","Fortæl tre ting fra din barndom. Én er løgn.","Fortæl tre ting, du har gjort i byen. Én er løgn."],
+"Hvem lyver?":["Fortæl en vild historie. Gruppen skal gætte, om den er sand.","Fortæl om din værste date. De andre skal gætte, om det er sandt.","Fortæl om noget pinligt, du har oplevet."],
+"Gør det eller grin":["Tal med accent i næste runde.","Lav din bedste kendis-efterligning.","Hold en dramatisk tale om en helt almindelig ting.","Dans i 15 sekunder uden musik.","Tal som en robot indtil din næste tur.","Få gruppen til at grine på 20 sekunder."],
+"10/10 men…":["10/10 men personen klapper, når flyet lander.","10/10 men personen sender kun talebeskeder.","10/10 men personen har altid sandaler på.","10/10 men personen er venner med alle sine ekser.","10/10 men personen skriver 'hva så' klokken 03."],
+"Sig det med stil":["Sig 'jeg elsker pizza' som en operasanger.","Sig 'det var ikke mig' som en desperat skurk.","Sig 'godmorgen' som en sur lærer.","Sig 'jeg har en plan' som en actionhelt."],
+"Kiss, Marry, Kill":["Vælg Kiss, Marry og Kill mellem tre kendte personer.","Vælg tre fiktive karakterer.","Vælg tre personer fra gruppen, hvis alle er med på det."],
+"Hvem er mest tilbøjelig?":["Hvem er mest tilbøjelig til at blive kendt?","Hvem glemmer mest sin egen fødselsdag?","Hvem flytter først til udlandet?","Hvem bliver gift først?","Hvem kommer altid for sent?"],
+"Ville du hellere?":["Ville du hellere kunne læse tanker eller se ind i fremtiden?","Ville du hellere aldrig bruge sociale medier eller aldrig se film?","Ville du hellere være rig eller berømt?","Ville du hellere rejse 100 år tilbage eller 100 år frem?","Ville du hellere afsløre din søgehistorik eller dine beskeder?"],
+"Charades":["En pingvin på skiferie","En person, der vinder i lotto","En kat, der er bange for en agurk","En meget dårlig tjener","En zombie til jobsamtale","En baby, der lærer at gå"],
+"Tabu":["Forklar: Sommer. Du må ikke sige sol, ferie eller varmt.","Forklar: Pizza. Du må ikke sige ost, dej eller Italien.","Forklar: Telefon. Du må ikke sige ringe, skærm eller app.","Forklar: Kærlighed. Du må ikke sige hjerte, date eller følelser."],
+"Hurtig association":["Sig det første ord, du tænker på: ferie.","Sig det første ord, du tænker på: kærlighed.","Sig det første ord, du tænker på: fest.","Sig det første ord, du tænker på: penge."],
+"Flirt eller fakta":["Hvad er det mest flirtende, du nogensinde har gjort?","Hvad er din største turn-on?","Har du nogensinde haft et crush på en ven?","Hvad er din værste flirt-historie?"],
+"Crush-kortet":["Hvem var dit første crush?","Hvad lægger du først mærke til ved en person?","Har du nogensinde stalket et crush på sociale medier?","Hvad er den bedste måde at invitere dig på en date?"],
+"Red flag eller green flag":["Personen er venner med alle sine ekser.","Personen skriver godmorgen hver dag.","Personen følger 2.000 mennesker på Instagram.","Personen kan indrømme, når de tager fejl.","Personen kommer altid 20 minutter for sent."],
+"Fake or Fact":["Blæksprutter har tre hjerter. (FAKTUM)","Guld kan spises. (FAKTUM)","Mennesker har fire lunger. (FAKE)","En dag på Venus er længere end et år på Venus. (FAKTUM)","Flagermus er blinde. (FAKE)"],
+"Det perfekte alibi":["Du er blevet set ved et forsvundet kagefad. Forklar dig.","Du kom tre timer for sent. Hvad er din forklaring?","Du har ødelagt noget dyrt. Overbevis gruppen om, at det ikke var dig.","Du blev set snige dig ud klokken 04. Fortæl hvorfor."]
 };
 
-const themes = {
- blandet:["blandet"],
- fest:["fest","musik","dans","drinks"],
- venner:["venner","venskab","gruppe"],
- spicy:["spicy","flirt","crush"],
- familie:["familie","barndom"]
+const wordGroups={
+fest:["Karaoke","Natklub","Festival","Dansegulv","DJ","Diskotek","Konfetti"],
+venner:["Venskab","Gruppechat","Fødselsdag","Roadtrip","Overnatning","Selfie"],
+spicy:["Crush","Date","Kys","Romantik","Flirt","Kærlighed"],
+familie:["Mormor","Sommerhus","Juleaften","Fødselsdag","Familiefest"],
+blandet:["Paraply","Tandbørste","Solbriller","Fjernbetjening","Kuffert","Cykel","Kamera"]
 };
 
-let currentCategory=null;
-let currentGame=null;
-let players=[];
-let scores={};
-let settings={};
-let deck=[];
-let cardIndex=0;
-let currentPlayer=0;
-let secretCards=[];
-let secretIndex=0;
-let secretRevealed=false;
-let timerValue=60;
-let timerInterval=null;
-let timerRunning=false;
+let currentCategory=null,currentGame=null,players=[],scores={},settings={};
+let deck=[],cardIndex=0,currentPlayer=0,secretCards=[],secretIndex=0;
+let timerInterval=null,timerValue=60,timerRunning=false;
 
-/* SKÆRME OG KATEGORIER */
+function el(id){return document.getElementById(id)}
 function showScreen(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
+ el(id).classList.add("active");
  window.scrollTo(0,0);
 }
-function goHome(){stopTimer();showScreen("home");}
+function goHome(){stopTimer();showScreen("home")}
 function renderCategories(){
- const box=document.getElementById("categories");
- box.innerHTML="";
- categories.forEach((cat,i)=>{
+ el("categories").innerHTML="";
+ categories.forEach((c,i)=>{
   const b=document.createElement("button");
   b.className="category";
-  b.innerHTML=`<span class="emoji">${cat.emoji}</span><strong>${cat.name}</strong><small>${cat.games.length} spil</small>`;
+  b.innerHTML=`<span class="emoji">${c.emoji}</span><strong>${c.name}</strong><small>3 spil</small>`;
   b.onclick=()=>showCategory(i);
-  box.appendChild(b);
+  el("categories").appendChild(b);
  });
 }
 function showCategory(i){
  currentCategory=categories[i];
- document.getElementById("categoryTitle").textContent=currentCategory.name;
- const box=document.getElementById("games");
- box.innerHTML="";
+ el("categoryTitle").textContent=currentCategory.name;
+ el("games").innerHTML="";
  currentCategory.games.forEach(([name,description])=>{
   const b=document.createElement("button");
   b.className="game";
   b.innerHTML=`<strong>${name} →</strong><small>${description}</small>`;
   b.onclick=()=>showSetup(name,description);
-  box.appendChild(b);
+  el("games").appendChild(b);
  });
  showScreen("category");
 }
-
-/* OPSÆTNING */
 function showSetup(name,description){
  currentGame={title:name,description};
- document.getElementById("setupTitle").textContent=name;
- document.getElementById("setupDescription").textContent=description;
- document.getElementById("playerCount").value="4";
- renderPlayerInputs();
- renderGameOptions();
+ el("setupTitle").textContent=name;
+ el("setupDescription").textContent=description;
+ el("playerCount").value="4";
+ renderPlayers();
+ renderOptions();
  showScreen("setup");
 }
-function renderPlayerInputs(){
- const count=Number(document.getElementById("playerCount").value);
- const box=document.getElementById("playerInputs");
- box.innerHTML="<label>Spillernes navne</label>";
+function renderPlayers(){
+ const count=Number(el("playerCount").value);
+ const box=el("playerInputs");box.innerHTML="<label>Spillernes navne</label>";
  for(let i=0;i<count;i++){
   const input=document.createElement("input");
   input.className="player-input";
-  input.placeholder="Spiller "+(i+1);
-  input.value="";
-  input.maxLength=24;
   input.id="player"+i;
+  input.placeholder="Spiller "+(i+1);
+  input.maxLength=24;
   box.appendChild(input);
  }
 }
-function renderGameOptions(){
- const box=document.getElementById("gameOptions");
- let html="";
- html+=`<label for="difficulty">Sværhedsgrad</label>
- <select id="difficulty">
- <option value="let">Let</option><option value="normal" selected>Normal</option><option value="svær">Svær</option>
- </select>`;
- html+=`<label for="theme">Tema</label>
- <select id="theme">
- <option value="blandet">Blandet</option><option value="fest">Fest</option>
- <option value="venner">Venner</option><option value="spicy">Spicy</option>
- <option value="familie">Familie</option>
- </select>`;
- html+=`<label for="rounds">Antal runder / kort</label>
- <select id="rounds"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select>`;
- html+=`<label for="seconds">Tid pr. tur</label>
+function renderOptions(){
+ let html=`<label for="difficulty">Sværhedsgrad</label>
+ <select id="difficulty"><option value="let">Let</option><option value="normal" selected>Normal</option><option value="svær">Svær</option></select>
+ <label for="theme">Tema</label>
+ <select id="theme"><option value="blandet">Blandet</option><option value="fest">Fest</option><option value="venner">Venner</option><option value="spicy">Spicy</option><option value="familie">Familie</option></select>
+ <label for="rounds">Antal kort</label>
+ <select id="rounds"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select>
+ <label for="seconds">Tid pr. tur</label>
  <select id="seconds"><option value="30">30 sekunder</option><option value="60" selected>60 sekunder</option><option value="90">90 sekunder</option><option value="120">2 minutter</option></select>`;
  if(currentGame.title==="Imposter"){
-  html+=`<label for="imposterCount">Antal impostere</label>
-  <select id="imposterCount"><option value="1">1 imposter</option><option value="2">2 impostere</option><option value="3">3 impostere</option></select>
-  <label for="hintLevel">Hint til imposter</label>
-  <select id="hintLevel"><option value="let">Let hint</option><option value="normal" selectedNorm>Normalt hint</option><option value="svær">Svært hint</option><option value="ingen">Intet hint</option></select>`;
+  html+=`<label for="imposters">Antal impostere</label><select id="imposters"><option>1</option><option>2</option><option>3</option></select>
+  <label for="hint">Hint til imposter</label><select id="hint"><option value="let">Let</option><option value="normal" selected>Normalt</option><option value="svær">Svært</option><option value="ingen">Intet hint</option></select>`;
  }
  if(currentGame.title==="Mafia"){
-  html+=`<label for="mafiaCount">Antal mafiaer</label>
-  <select id="mafiaCount"><option value="1">1 mafia</option><option value="2">2 mafiaer</option><option value="3">3 mafiaer</option></select>
-  <label for="detective">Detektiv</label>
-  <select id="detective"><option value="ja">Med detektiv</option><option value="nej">Uden detektiv</option></select>
-  <label for="doctor">Læge</label>
-  <select id="doctor"><option value="ja">Med læge</option><option value="nej">Uden læge</option></select>`;
+  html+=`<label for="mafia">Antal mafiaer</label><select id="mafia"><option>1</option><option>2</option><option>3</option></select>
+  <label for="detective">Detektiv</label><select id="detective"><option value="ja">Med detektiv</option><option value="nej">Uden detektiv</option></select>
+  <label for="doctor">Læge</label><select id="doctor"><option value="ja">Med læge</option><option value="nej">Uden læge</option></select>`;
  }
  if(currentGame.title==="Charades"||currentGame.title==="Tabu"){
   html+=`<label for="teamMode">Spilform</label><select id="teamMode"><option value="individuelt">Individuelt</option><option value="hold">Hold</option></select>`;
  }
- if(["Imposter","Mafia"].includes(currentGame.title)===false){
-  html+=`<label for="customCards">Egne kort eller spørgsmål (ét pr. linje)</label>
-  <textarea id="customCards" rows="3" placeholder="Skriv dine egne spørgsmål her..."></textarea>`;
+ if(!["Imposter","Mafia"].includes(currentGame.title)){
+  html+=`<label for="custom">Egne kort (ét pr. linje)</label><textarea id="custom" rows="3" placeholder="Skriv egne spørgsmål her..."></textarea>`;
  }
- box.innerHTML=html;
+ el("options").innerHTML=html;
 }
-
-/* START SPIL */
 function confirmPlayers(){
  try{
-  const count=Number(document.getElementById("playerCount").value);
+  const count=Number(el("playerCount").value);
   players=[];
   for(let i=0;i<count;i++){
-   const input=document.getElementById("player"+i);
-   players.push(input && input.value.trim()?input.value.trim():"Spiller "+(i+1));
+   const value=el("player"+i).value.trim();
+   players.push(value||"Spiller "+(i+1));
   }
-  if(players.length<2){alert("I skal være mindst 2 spillere.");return;}
-  if(new Set(players.map(p=>p.toLowerCase())).size!==players.length){
-   alert("Giv hver spiller et unikt navn.");return;
-  }
+  if(players.length<2){alert("I skal være mindst 2 spillere.");return}
+  if(new Set(players.map(x=>x.toLowerCase())).size!==players.length){alert("Giv alle spillere forskellige navne.");return}
   settings={
-   difficulty:document.getElementById("difficulty").value,
-   theme:document.getElementById("theme").value,
-   rounds:Number(document.getElementById("rounds").value),
-   seconds:Number(document.getElementById("seconds").value),
-   imposterCount:Number(document.getElementById("imposterCount")?.value||1),
-   hintLevel:document.getElementById("hintLevel")?.value||"normal",
-   mafiaCount:Number(document.getElementById("mafiaCount")?.value||1),
-   detective:document.getElementById("detective")?.value==="ja",
-   doctor:document.getElementById("doctor")?.value==="ja",
-   customCards:document.getElementById("customCards")?.value.split("\n").map(x=>x.trim()).filter(Boolean)||[]
+   difficulty:el("difficulty").value,theme:el("theme").value,
+   rounds:Number(el("rounds").value),seconds:Number(el("seconds").value),
+   imposters:Number(el("imposters")?.value||1),hint:el("hint")?.value||"normal",
+   mafia:Number(el("mafia")?.value||1),detective:el("detective")?.value==="ja",
+   doctor:el("doctor")?.value==="ja",
+   custom:el("custom")?.value.split("\n").map(x=>x.trim()).filter(Boolean)||[]
   };
-  scores={};
-  players.forEach(p=>scores[p]=0);
-  currentPlayer=0;
-  cardIndex=0;
+  scores={};players.forEach(p=>scores[p]=0);
+  currentPlayer=0;cardIndex=0;
   if(currentGame.title==="Imposter"||currentGame.title==="Mafia"){
-   prepareSecretCards();
-   showSecretTurn();
-  }else{
-   beginPrompts();
-  }
- }catch(error){
-  alert("Der opstod en fejl ved start: "+error.message);
-  console.error(error);
- }
+   prepareSecrets();showSecretTurn();
+  }else{beginPrompts()}
+ }catch(e){alert("Der opstod en fejl: "+e.message);console.error(e)}
 }
-
-/* IMPOSTER OG MAFIA */
-const wordGroups={
- fest:["Karaoke","Natklub","Festival","Dansegulv","DJ","Diskotek","Konfetti"],
- mad:["Pizza","Sushi","Burger","Pandekager","Is","Popcorn","Tacos"],
- steder:["Strand","Lufthavn","Skole","Biograf","Restaurant","Hotel","Supermarked"],
- dyr:["Pingvin","Giraf","Delfin","Løve","Kænguru","Elefant","Flamingo"],
- blandet:["Paraply","Tandbørste","Solbriller","Fjernbetjening","Kuffert","Cykel","Kamera"]
-};
-function prepareSecretCards(){
- secretCards=[];
- secretIndex=0;
+function shuffle(a){
+ const result=[...a];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+}
+function prepareSecrets(){
+ secretCards=[];secretIndex=0;
  if(currentGame.title==="Imposter"){
   const group=wordGroups[settings.theme]||wordGroups.blandet;
   const word=group[Math.floor(Math.random()*group.length)];
-  let imposters=players.map((p,i)=>i).sort(()=>Math.random()-.5).slice(0,Math.min(settings.imposterCount,players.length-1));
+  const count=Math.min(settings.imposters,players.length-1);
+  const bad=shuffle(players.map((p,i)=>i)).slice(0,count);
   players.forEach((p,i)=>{
-   if(imposters.includes(i)){
-    let hint="";
-    if(settings.hintLevel==="let")hint="Hint: Det er noget, man ofte møder i hverdagen.";
-    if(settings.hintLevel==="normal")hint="Hint: Tænk på kategorien.";
-    if(settings.hintLevel==="svær")hint="Hint: Du skal gætte dig frem.";
+   if(bad.includes(i)){
+    let hint={let:"Hint: Det er noget, du måske kender fra hverdagen.",normal:"Hint: Tænk på kategorien.",svær:"Hint: Du må gætte dig frem.",ingen:""}[settings.hint];
     secretCards.push({player:p,role:"IMPOSTER",hint});
-   }else{
-    secretCards.push({player:p,role:word,hint:"Husk ordet. Du må ikke vise det til de andre."});
-   }
+   }else secretCards.push({player:p,role:word,hint:"Husk ordet. Vis det ikke til de andre."});
   });
  }else{
-  const roles=[];
-  for(let i=0;i<Math.min(settings.mafiaCount,players.length-1);i++)roles.push("MAFIA");
+  let roles=[];
+  for(let i=0;i<Math.min(settings.mafia,players.length-1);i++)roles.push("MAFIA");
   if(settings.detective&&roles.length<players.length-1)roles.push("DETEKTIV");
   if(settings.doctor&&roles.length<players.length-1)roles.push("LÆGE");
   while(roles.length<players.length)roles.push("BORGER");
-  roles.sort(()=>Math.random()-.5);
+  roles=shuffle(roles);
   players.forEach((p,i)=>secretCards.push({player:p,role:roles[i],hint:"Husk din rolle. Hold den hemmelig."}));
  }
 }
 function showSecretTurn(){
- if(secretIndex>=secretCards.length){beginPrompts();return;}
- secretRevealed=false;
+ if(secretIndex>=secretCards.length){beginPrompts();return}
  const item=secretCards[secretIndex];
- document.getElementById("secretHeading").textContent=item.player+" – din tur";
- document.getElementById("secretInstruction").textContent="Giv telefonen til "+item.player+". Kun denne spiller må kigge.";
- document.getElementById("secretCard").textContent="Tryk på knappen for at se dit hemmelige kort.";
- document.getElementById("secretCard").classList.add("secret");
- document.getElementById("revealButton").classList.remove("hidden");
- document.getElementById("hideButton").classList.add("hidden");
+ el("secretTitle").textContent=item.player+" – din tur";
+ el("secretDescription").textContent="Giv telefonen til "+item.player+". Kun denne spiller må kigge.";
+ el("secretCard").textContent="Tryk for at se dit hemmelige kort.";
+ el("revealBtn").classList.remove("hidden");
+ el("hideBtn").classList.add("hidden");
  showScreen("secret");
 }
 function revealSecret(){
- if(secretRevealed)return;
- secretRevealed=true;
  const item=secretCards[secretIndex];
- document.getElementById("secretCard").innerHTML="<div><div style='font-size:15px;margin-bottom:12px'>DIN HEMMELIGE ROLLE</div><div style='font-size:32px'>"+escapeHTML(item.role)+"</div><p style='font-size:14px;font-weight:400'>"+escapeHTML(item.hint)+"</p></div>";
- document.getElementById("revealButton").classList.add("hidden");
- document.getElementById("hideButton").classList.remove("hidden");
+ el("secretCard").innerHTML="<div><div style='font-size:13px;margin-bottom:12px'>DIN HEMMELIGE ROLLE</div><div style='font-size:32px'>"+escapeHTML(item.role)+"</div><p style='font-size:14px;font-weight:400'>"+escapeHTML(item.hint)+"</p></div>";
+ el("revealBtn").classList.add("hidden");
+ el("hideBtn").classList.remove("hidden");
 }
-function hideSecret(){
- secretIndex++;
- showSecretTurn();
-}
-
-/* KORT OG SPØRGSMÅL */
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function shuffle(array){
- for(let i=array.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [array[i],array[j]]=[array[j],array[i]];
- }
- return array;
+function hideSecret(){secretIndex++;showSecretTurn()}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function beginPrompts(){
  stopTimer();
- let source=promptBank[currentGame.title]||[];
- if(currentGame.title==="Imposter"){
-  source=["Alle spillere skal beskrive det hemmelige ord uden at sige selve ordet. Find imposteren!","Tag en runde, hvor alle giver ét hint. Diskutér derefter, hvem der er imposter."];
- }
- if(currentGame.title==="Mafia"){
-  source=["NAT: Alle lukker øjnene. Mafiaen vælger i hemmelighed et offer.","DAG: Alle åbner øjnene. Diskutér, hvem I tror er mafia.","DETektiv: Undersøg en spiller. Lægen kan beskytte en spiller."];
- }
- if(currentGame.title==="Flirt eller fakta"||currentGame.title==="Crush-kortet"){
-  source=promptBank[currentGame.title];
- }
- if(currentGame.title==="Imposter"||currentGame.title==="Mafia"){
-  source=source.concat(promptBank["Hvem er mest tilbøjelig?"]);
- }
- deck=shuffle([...source,...settings.customCards]);
- if(deck.length===0)deck=["Fortæl noget sjovt om dig selv."];
- while(deck.length<settings.rounds)deck=deck.concat(shuffle([...source]));
+ let source=bank[currentGame.title]||[];
+ if(currentGame.title==="Imposter")source=["Alle beskriver det hemmelige ord uden at sige ordet. Find imposteren!","Tag en runde med ét hint fra hver spiller. Hvem er imposteren?"];
+ if(currentGame.title==="Mafia")source=["NAT: Alle lukker øjnene. Mafiaen vælger et offer.","DAG: Alle åbner øjnene. Diskutér, hvem I tror er mafia.","DETektiv: Undersøg en spiller. Lægen kan beskytte en spiller."];
+ deck=shuffle([...source,...settings.custom]);
+ if(!deck.length)deck=["Fortæl noget sjovt om dig selv."];
+ const original=[...deck];
+ while(deck.length<settings.rounds)deck=deck.concat(shuffle(original));
  deck=deck.slice(0,settings.rounds);
- cardIndex=0;
- currentPlayer=0;
- showPrompt();
- showScreen("play");
+ cardIndex=0;currentPlayer=0;
+ showPrompt();showScreen("play");
 }
 function showPrompt(){
- if(!deck.length)return;
- document.getElementById("roundLabel").textContent="KORT "+(cardIndex+1)+" / "+deck.length;
- document.getElementById("playerLabel").textContent=players[currentPlayer].toUpperCase();
- document.getElementById("promptCard").textContent=deck[cardIndex];
+ el("roundLabel").textContent="KORT "+(cardIndex+1)+" / "+deck.length;
+ el("playerLabel").textContent=players[currentPlayer].toUpperCase();
+ el("prompt").textContent=deck[cardIndex];
  renderScores();
 }
-function nextPrompt(){
- if(cardIndex<deck.length-1){
-  cardIndex++;
- }else{
-  cardIndex=0;
-  currentPlayer=(currentPlayer+1)%players.length;
-  deck=shuffle(deck);
- }
+function nextCard(){
+ if(cardIndex<deck.length-1)cardIndex++;
+ else{cardIndex=0;currentPlayer=(currentPlayer+1)%players.length;deck=shuffle(deck)}
  showPrompt();
 }
-function previousPrompt(){
- cardIndex=Math.max(0,cardIndex-1);
- showPrompt();
-}
-function awardPoint(){
- scores[players[currentPlayer]]++;
- renderScores();
- nextPrompt();
-}
+function previousCard(){cardIndex=Math.max(0,cardIndex-1);showPrompt()}
+function givePoint(){scores[players[currentPlayer]]++;renderScores();nextCard()}
 function renderScores(){
- const box=document.getElementById("scores");
- box.innerHTML=players.map(p=>`<div class="scoreline"><span>${escapeHTML(p)}</span><strong>${scores[p]||0}</strong></div>`).join("");
+ el("scores").innerHTML=players.map(p=>`<div class="scoreline"><span>${escapeHTML(p)}</span><strong>${scores[p]||0}</strong></div>`).join("");
 }
-
-/* TIMER */
 function toggleTimer(){
- if(timerRunning){stopTimer();return;}
+ if(timerRunning){stopTimer();return}
  timerValue=settings.seconds||60;
  timerRunning=true;
- document.getElementById("timerArea").classList.remove("hidden");
- document.getElementById("timerArea").textContent=timerValue;
+ el("timer").classList.remove("hidden");
+ el("timer").textContent=timerValue;
  timerInterval=setInterval(()=>{
-  timerValue--;
-  document.getElementById("timerArea").textContent=timerValue;
-  if(timerValue<=0){
-   stopTimer();
-   document.getElementById("timerArea").textContent="TID!";
-  }
+  timerValue--;el("timer").textContent=timerValue;
+  if(timerValue<=0){stopTimer();el("timer").textContent="TID!"}
  },1000);
 }
 function stopTimer(){
  if(timerInterval)clearInterval(timerInterval);
- timerInterval=null;
- timerRunning=false;
+ timerInterval=null;timerRunning=false;
 }
 function finishGame(){
  stopTimer();
- document.getElementById("finalScores").innerHTML=
-  [...players].sort((a,b)=>scores[b]-scores[a]).map(p=>
-   `<div class="scoreline"><span>${escapeHTML(p)}</span><strong>${scores[p]||0} point</strong></div>`
-  ).join("");
+ el("finalScores").innerHTML=[...players].sort((a,b)=>scores[b]-scores[a]).map(p=>
+ `<div class="scoreline"><span>${escapeHTML(p)}</span><strong>${scores[p]||0} point</strong></div>`).join("");
  showScreen("end");
 }
 function restartGame(){
- currentPlayer=0;
- cardIndex=0;
  players.forEach(p=>scores[p]=0);
- if(currentGame.title==="Imposter"||currentGame.title==="Mafia"){
-  prepareSecretCards();
-  showSecretTurn();
- }else{
-  beginPrompts();
- }
+ currentPlayer=0;cardIndex=0;
+ if(currentGame.title==="Imposter"||currentGame.title==="Mafia"){prepareSecrets();showSecretTurn()}
+ else beginPrompts();
 }
 renderCategories();
 </script>
